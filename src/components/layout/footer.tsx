@@ -6,15 +6,7 @@ import { siteConfig } from "@/config/site";
 import { serviceGroups } from "@/data/services";
 import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
-import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon, XIcon } from "./social-icons";
-
-const socials = [
-  { label: "LinkedIn", href: siteConfig.social.linkedin, Icon: LinkedInIcon },
-  { label: "Instagram", href: siteConfig.social.instagram, Icon: InstagramIcon },
-  { label: "X", href: siteConfig.social.x, Icon: XIcon },
-  { label: "Facebook", href: siteConfig.social.facebook, Icon: FacebookIcon },
-  { label: "WhatsApp", href: `https://wa.me/${siteConfig.contact.whatsapp}`, Icon: WhatsAppIcon },
-];
+import { socials } from "./socials";
 
 const linkClass = "inline-block py-1 text-sm text-fg-muted transition-all hover:translate-x-1 hover:text-fg";
 

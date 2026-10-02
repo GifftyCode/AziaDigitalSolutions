@@ -79,6 +79,9 @@
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  --animate-orbit: orbit 70s linear infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-scroll-cue: scroll-cue 2.2s ease-in-out infinite;
 
   @keyframes marquee {
     to {
@@ -92,6 +95,27 @@
     }
     50% {
       transform: translateY(-14px);
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(-2%, 0, 0) scale(1.02);
+    }
+    to {
+      transform: translate3d(2%, -2%, 0) scale(1.06);
+    }
+  }
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
     }
   }
   @keyframes pulse-glow {
