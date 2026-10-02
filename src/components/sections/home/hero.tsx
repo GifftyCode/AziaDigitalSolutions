@@ -37,7 +37,7 @@ export function Hero() {
       </div>
 
       <div className="container-page grid items-center gap-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-14 xl:gap-x-24">
-        <div className="max-w-2xl">
+        <div className="[container-type:inline-size] max-w-2xl">
           <Reveal variant="fade">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-white/[0.03] py-1.5 pr-4 pl-3 text-xs font-medium text-fg-muted backdrop-blur">
               <span className="relative flex size-2">
@@ -48,7 +48,7 @@ export function Hero() {
             </p>
           </Reveal>
 
-          <h1 className="mt-8 font-display text-[clamp(2.4rem,4.7vw,4.25rem)] leading-[1.04] font-semibold tracking-tight">
+          <h1 className="mt-8 font-display text-[clamp(1.75rem,10.6cqw,4.25rem)] leading-[1.04] font-semibold tracking-tight sm:whitespace-nowrap">
             <LineReveal delay={0.15}>Digital solutions</LineReveal>
             <LineReveal delay={0.27}>that move your</LineReveal>
             <LineReveal delay={0.39}>
