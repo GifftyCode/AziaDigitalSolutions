@@ -1,3 +1,4 @@
+import { Faq } from "@/components/sections/home/faq";
 import { Hero } from "@/components/sections/home/hero";
 import { Journey } from "@/components/sections/home/journey";
 import { Showcase } from "@/components/sections/home/showcase";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Journey />
       <Showcase />
       <Testimonials />
+      <Faq />
     </>
   );
 }
