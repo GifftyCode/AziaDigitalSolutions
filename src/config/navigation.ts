@@ -17,3 +17,13 @@ export const legalNav: NavItem[] = [
   { label: "Terms of Service", href: "/legal/terms" },
   { label: "Cookie Policy", href: "/legal/cookies" },
 ];
+
+export const companyNav: NavItem[] = [
+  { label: "About Azia", href: "/about" },
+  { label: "Our Process", href: "/process" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Mentorship", href: "/mentorship" },
+  { label: "Insights", href: "/insights" },
+  { label: "Careers", href: "/careers" },
+  { label: "Support", href: "/support" },
+];
