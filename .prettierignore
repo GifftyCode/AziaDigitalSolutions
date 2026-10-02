@@ -3,3 +3,7 @@ node_modules
 pnpm-lock.yaml
 public
 *.md
+wpriverthemes.com
+hts-*
+index.html
+cookies.txt

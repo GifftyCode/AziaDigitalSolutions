@@ -1,4 +1,4 @@
-# Azia Digital Solutions — Website
+# Azia Digital Solutions - Website
 
 Premium, animated, SEO-first marketing site. Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lenis.
 
@@ -38,7 +38,7 @@ public/brand/          Logo assets
 
 ## Conventions
 
-- **Design tokens** live in `src/app/globals.css` (`@theme`). Use semantic classes (`bg-bg`, `text-fg-muted`, `border-border`, `text-gradient-brand`) — never hard-coded hex values. Dark is the default; a light theme is pre-wired via `[data-theme="light"]`.
+- **Design tokens** live in `src/app/globals.css` (`@theme`). Use semantic classes (`bg-bg`, `text-fg-muted`, `border-border`, `text-gradient-brand`) - never hard-coded hex values. Dark is the default; a light theme is pre-wired via `[data-theme="light"]`.
 - **Animation**: use `Reveal` / `RevealGroup` and presets from `src/lib/motion.ts`. Reduced-motion is honoured globally. Prefer CSS animation for anything continuous.
-- **Content**: add services in `src/data/services.ts` — menu, hub, sitemap and service pages derive from it.
+- **Content**: add services in `src/data/services.ts` - menu, hub, sitemap and service pages derive from it.
 - **Server Components by default**; add `"use client"` only for interactivity.

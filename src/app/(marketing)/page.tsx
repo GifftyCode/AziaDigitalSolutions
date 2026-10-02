@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { serviceGroups } from "@/data/services";
 
-/** Foundation placeholder — replaced by the full homepage in the next feature. */
+/** Foundation placeholder - replaced by the full homepage in the next feature. */
 export default function HomePage() {
   return (
     <div className="relative isolate flex min-h-dvh items-center overflow-hidden">
@@ -26,8 +26,8 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-xl text-lg text-fg-muted">
-              Software, apps, design, marketing and cloud — one partner, end to end. The full experience is
-              launching soon.
+              Software, apps, design, marketing and cloud, handled by one partner from first idea to ongoing
+              support. The full experience is launching soon.
             </p>
           </Reveal>
           <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-4">

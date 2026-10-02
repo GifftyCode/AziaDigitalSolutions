@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Azia Digital Solutions — design tokens
+   Azia Digital Solutions - design tokens
    Brand: deep navy + ember orange gradient (from the logo) on a midnight base.
    Semantic tokens (--bg, --fg…) swap between dark (default) and light themes.
    ========================================================================== */
@@ -14,8 +14,12 @@
   --azia-navy-deep: #14163a;
   --azia-orange: #f58a2e;
   --azia-ember: #e8452a;
+  /* Sampled from the logo ribbon: orange fading through rose and plum into navy */
+  --azia-rose: #aa5843;
+  --azia-plum: #71464f;
+  --azia-indigo: #463859;
 
-  /* Semantic — dark (default) */
+  /* Semantic - dark (default) */
   --bg: #07080f;
   --bg-elevated: #0d0f1c;
   --surface: #11132a;
@@ -61,6 +65,9 @@
   --color-navy-deep: var(--azia-navy-deep);
   --color-orange: var(--azia-orange);
   --color-ember: var(--azia-ember);
+  --color-rose: var(--azia-rose);
+  --color-plum: var(--azia-plum);
+  --color-indigo: var(--azia-indigo);
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
@@ -107,6 +114,18 @@
 
 @utility bg-gradient-brand {
   background-image: linear-gradient(95deg, var(--azia-orange), var(--azia-ember));
+}
+
+/* The logo ribbon, as a vertical blend: use behind sections and on timelines */
+@utility bg-gradient-ribbon {
+  background-image: linear-gradient(
+    180deg,
+    var(--azia-orange),
+    var(--azia-rose) 30%,
+    var(--azia-plum) 55%,
+    var(--azia-indigo) 78%,
+    var(--azia-navy)
+  );
 }
 
 @utility container-page {

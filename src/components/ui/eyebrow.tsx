@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Small uppercase label with the brand rule — mirrors the "OUR SERVICES" pattern in the design. */
+/** Small uppercase label with the brand rule - mirrors the "OUR SERVICES" pattern in the design. */
 export function Eyebrow({ className, children, ...props }: React.ComponentProps<"p">) {
   return (
     <p

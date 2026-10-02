@@ -1,6 +1,6 @@
 /**
  * Single source of truth for the service portfolio (PRD §1.3 / §6.1).
- * Drives the mega menu, services hub, service pages, sitemap and footer —
+ * Drives the mega menu, services hub, service pages, sitemap and footer.
  * adding a service means adding one entry here.
  */
 
@@ -21,7 +21,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     slug: "software-product-engineering",
     title: "Software & Product Engineering",
-    summary: "Custom software, websites, apps and payments — engineered to scale.",
+    summary: "Custom software, websites, apps and payments, engineered to scale.",
     services: [
       {
         slug: "software-development",
@@ -46,7 +46,7 @@ export const serviceGroups: ServiceGroup[] = [
       {
         slug: "payment-gateway-integration",
         title: "Payment Gateway Integration",
-        summary: "Paystack, Flutterwave, Stripe and more — secure and compliant.",
+        summary: "Paystack, Flutterwave, Stripe and more, secure and compliant.",
       },
     ],
   },

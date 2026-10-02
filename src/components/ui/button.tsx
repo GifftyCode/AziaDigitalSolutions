@@ -45,7 +45,11 @@ export function Button({ className, variant, size, href, arrow, children, ...pro
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link
+        href={href}
+        className={classes}
+        onClick={props.onClick as React.MouseEventHandler<HTMLAnchorElement> | undefined}
+      >
         {content}
       </Link>
     );
