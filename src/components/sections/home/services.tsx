@@ -1,19 +1,9 @@
-import { Briefcase, Code2, GraduationCap, Palette, Server, TrendingUp, type LucideIcon } from "lucide-react";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/container";
 import { serviceGroups } from "@/data/services";
-import { ServiceCard } from "./service-card";
-
-const icons: Record<string, LucideIcon> = {
-  "software-product-engineering": Code2,
-  "design-creative": Palette,
-  "digital-marketing-growth": TrendingUp,
-  "infrastructure-hosting": Server,
-  "consulting-enterprise": Briefcase,
-  education: GraduationCap,
-};
+import { ServicesIndex } from "./services-index";
 
 export function Services() {
   return (
@@ -43,20 +33,9 @@ export function Services() {
           </Reveal>
         </div>
 
-        <RevealGroup gap={0.09} className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {serviceGroups.map((group, i) => {
-            const Icon = icons[group.slug] ?? Code2;
-            return (
-              <RevealItem key={group.slug} className="h-full">
-                <ServiceCard
-                  group={group}
-                  index={i}
-                  icon={<Icon className="size-6" aria-hidden strokeWidth={1.8} />}
-                />
-              </RevealItem>
-            );
-          })}
-        </RevealGroup>
+        <Reveal delay={0.1} className="mt-16 md:mt-20">
+          <ServicesIndex groups={serviceGroups} />
+        </Reveal>
 
         <Reveal className="mt-14 flex flex-col items-center gap-5 text-center">
           <p className="text-fg-muted">
