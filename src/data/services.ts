@@ -13,6 +13,8 @@ export type Service = {
 export type ServiceGroup = {
   slug: string;
   title: string;
+  /** Compact label for maps, tabs and tight spaces. */
+  shortTitle: string;
   summary: string;
   services: Service[];
 };
@@ -21,6 +23,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     slug: "software-product-engineering",
     title: "Software & Product Engineering",
+    shortTitle: "Software",
     summary: "Custom software, websites, apps and payments, engineered to scale.",
     services: [
       {
@@ -53,6 +56,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     slug: "design-creative",
     title: "Design & Creative",
+    shortTitle: "Design",
     summary: "Interfaces and brands people remember and trust.",
     services: [
       {
@@ -70,6 +74,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     slug: "digital-marketing-growth",
     title: "Digital Marketing & Growth",
+    shortTitle: "Marketing",
     summary: "Measurable growth across search, content, email and social.",
     services: [
       {
@@ -102,6 +107,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     slug: "infrastructure-hosting",
     title: "Infrastructure & Hosting",
+    shortTitle: "Infrastructure",
     summary: "Reliable hosting, cloud and round-the-clock support.",
     services: [
       {
@@ -124,6 +130,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     slug: "consulting-enterprise",
     title: "Consulting & Enterprise",
+    shortTitle: "Consulting",
     summary: "Strategy and systems for organisations at scale.",
     services: [
       {
@@ -146,6 +153,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     slug: "education",
     title: "Education",
+    shortTitle: "Education",
     summary: "Mentorship that turns learners into job-ready professionals.",
     services: [
       {

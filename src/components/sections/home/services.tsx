@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/container";
 import { serviceGroups } from "@/data/services";
-import { ServicesIndex } from "./services-index";
+import { ServicesOrbit } from "./services-orbit";
 
 export function Services() {
   return (
@@ -34,7 +34,7 @@ export function Services() {
         </div>
 
         <Reveal delay={0.1} className="mt-16 md:mt-20">
-          <ServicesIndex groups={serviceGroups} />
+          <ServicesOrbit groups={serviceGroups} />
         </Reveal>
 
         <Reveal className="mt-14 flex flex-col items-center gap-5 text-center">
