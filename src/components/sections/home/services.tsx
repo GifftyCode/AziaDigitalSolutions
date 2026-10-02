@@ -9,8 +9,8 @@ export function Services() {
   return (
     <Section id="services" className="overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/3 -left-40 size-[34rem] rounded-full bg-navy/40 blur-[150px]" />
-        <div className="absolute -right-40 bottom-0 size-[30rem] rounded-full bg-orange/10 blur-[150px]" />
+        <div className="absolute top-1/3 -left-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_40%,transparent),transparent)]" />
+        <div className="absolute -right-40 bottom-0 size-[30rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_10%,transparent),transparent)]" />
       </div>
 
       <div className="container-page">

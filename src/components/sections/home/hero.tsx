@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/motion/reveal";
 import { LineReveal } from "@/components/motion/split-text";
 import { socials } from "@/components/layout/socials";
 import { Button } from "@/components/ui/button";
@@ -10,8 +9,8 @@ export function Hero() {
     <section className="relative isolate flex min-h-svh items-center overflow-hidden pt-36 pb-28 lg:pt-40">
       {/* Atmosphere */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-48 -right-48 size-[46rem] rounded-full bg-orange/15 blur-[160px]" />
-        <div className="absolute -bottom-56 -left-40 size-[40rem] rounded-full bg-navy/55 blur-[150px]" />
+        <div className="absolute -top-48 -right-48 size-[46rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_15%,transparent),transparent)]" />
+        <div className="absolute -bottom-56 -left-40 size-[40rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_55%,transparent),transparent)]" />
       </div>
       <SilkBackground className="-z-10" />
 
@@ -38,7 +37,7 @@ export function Hero() {
 
       <div className="container-page grid items-center gap-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-14 xl:gap-x-24">
         <div className="[container-type:inline-size] max-w-2xl">
-          <Reveal variant="fade">
+          <div className="hero-rise">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-white/[0.03] py-1.5 pr-4 pl-3 text-xs font-medium text-fg-muted backdrop-blur">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-orange opacity-60" />
@@ -46,33 +45,36 @@ export function Hero() {
               </span>
               Now taking on new projects
             </p>
-          </Reveal>
+          </div>
 
           <h1 className="mt-8 font-display text-[clamp(1.75rem,10.6cqw,4.25rem)] leading-[1.04] font-semibold tracking-tight sm:whitespace-nowrap">
-            <LineReveal delay={0.15}>Digital solutions</LineReveal>
-            <LineReveal delay={0.27}>that move your</LineReveal>
-            <LineReveal delay={0.39}>
+            <LineReveal delay={0.05}>Digital solutions</LineReveal>
+            <LineReveal delay={0.12}>that move your</LineReveal>
+            <LineReveal delay={0.19}>
               <span className="text-gradient-brand">business forward.</span>
             </LineReveal>
           </h1>
 
-          <Reveal delay={0.9}>
+          <div className="hero-rise" style={{ ["--d" as string]: "0.3s" }}>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-fg-muted">
               Azia builds websites, apps and cloud systems, then grows them with design, marketing and
               dependable support. One accountable partner, from the first idea to long-term results.
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={1.05} className="mt-12 flex flex-wrap items-center gap-4">
+          <div
+            className="mt-12 flex hero-rise flex-wrap items-center gap-4"
+            style={{ ["--d" as string]: "0.4s" }}
+          >
             <Button href="/contact#consultation" size="lg" arrow>
               Book a consultation
             </Button>
             <Button href="/portfolio" size="lg" variant="outline">
               View our work
             </Button>
-          </Reveal>
+          </div>
 
-          <Reveal delay={1.2}>
+          <div className="hero-rise" style={{ ["--d" as string]: "0.5s" }}>
             <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-sm text-fg-subtle">
               {["Software", "Cloud", "Design", "Growth", "Mentorship"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
@@ -81,7 +83,7 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
 
         <HeroVisual />

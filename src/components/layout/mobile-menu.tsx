@@ -31,11 +31,11 @@ export function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-orange/20 blur-[110px]"
+        className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_20%,transparent),transparent)]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-32 -left-32 size-96 rounded-full bg-navy/70 blur-[110px]"
+        className="pointer-events-none absolute -bottom-32 -left-32 size-96 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_70%,transparent),transparent)]"
       />
 
       <nav aria-label="Mobile" className="relative flex min-h-full flex-col px-6 pt-28 pb-10">

@@ -6,9 +6,9 @@ import { showcaseRows } from "@/data/showcase";
 /** Two counter-moving rows of project shots with a centred label, as in the reference design. */
 export function Showcase() {
   return (
-    <section aria-label="Selected work" className="relative overflow-hidden py-20 md:py-28">
+    <section aria-label="Selected work" className="relative overflow-hidden py-20 cv-auto md:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 h-[28rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/[0.07] blur-[140px]" />
+        <div className="absolute top-1/2 left-1/2 h-[28rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_9%,transparent),transparent)]" />
       </div>
 
       <Reveal variant="fade" className="relative">

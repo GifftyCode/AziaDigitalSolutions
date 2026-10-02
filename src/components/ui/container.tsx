@@ -5,5 +5,5 @@ export function Container({ className, ...props }: React.ComponentProps<"div">) 
 }
 
 export function Section({ className, ...props }: React.ComponentProps<"section">) {
-  return <section className={cn("relative py-24 md:py-32", className)} {...props} />;
+  return <section className={cn("relative py-24 cv-auto md:py-32", className)} {...props} />;
 }

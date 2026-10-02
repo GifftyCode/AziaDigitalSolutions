@@ -60,7 +60,7 @@ export function PhoneVisual() {
     <div className="relative mx-auto h-[26rem] w-full max-w-[28rem]">
       <div
         aria-hidden
-        className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/20 blur-[90px]"
+        className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_20%,transparent),transparent)]"
       />
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -77,7 +77,7 @@ export function PhoneVisual() {
             )}
           >
             <div className="mx-auto h-1.5 w-12 rounded-full bg-[#1b1d33]/80" />
-            <p className="mt-4 text-[0.55rem] text-[#2b2d63]/60">Project discovery</p>
+            <p className="mt-4 text-[0.55rem] text-[#4a4d68]">Project discovery</p>
             <p className="font-display text-sm font-bold text-[#14163a]">Your idea, analysed</p>
 
             <div className="mt-3 flex items-center gap-3 rounded-2xl bg-white/80 p-2.5 shadow-sm">
@@ -96,7 +96,7 @@ export function PhoneVisual() {
               </svg>
               <span className="leading-tight">
                 <span className="block font-display text-sm font-bold text-[#14163a]">75%</span>
-                <span className="block text-[0.5rem] text-[#2b2d63]/60">Analysis complete</span>
+                <span className="block text-[0.5rem] text-[#4a4d68]">Analysis complete</span>
               </span>
             </div>
 
@@ -133,7 +133,7 @@ export function LaptopsVisual() {
     <div className="relative mx-auto h-[26rem] w-full max-w-[28rem]">
       <div
         aria-hidden
-        className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-navy/60 blur-[90px]"
+        className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_60%,transparent),transparent)]"
       />
       {/* Back laptop */}
       <Laptop className="absolute top-[8%] right-0 w-[62%]" rotate="rotateY(-22deg) rotateX(4deg)">
@@ -203,14 +203,14 @@ export function SupportVisual() {
     <div className="relative mx-auto h-[24rem] w-full max-w-[30rem]">
       <div
         aria-hidden
-        className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/15 blur-[90px]"
+        className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_15%,transparent),transparent)]"
       />
       <div className="absolute top-[12%] left-0 w-[86%] animate-float overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#2a2c5f] to-[#14163a] shadow-[0_40px_70px_-24px_rgb(0_0_0/0.9)]">
         <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
           <span className="size-1.5 rounded-full bg-white/30" />
           <span className="size-1.5 rounded-full bg-white/30" />
           <span className="size-1.5 rounded-full bg-white/30" />
-          <span className="ml-auto flex items-center gap-1.5 rounded-full bg-[#e8452a] px-2.5 py-0.5 text-[0.5rem] font-semibold text-white">
+          <span className="ml-auto flex items-center gap-1.5 rounded-full bg-[#c93a22] px-2.5 py-0.5 text-[0.5rem] font-semibold text-white">
             <span className="size-1.5 animate-pulse rounded-full bg-white" /> Live support
           </span>
         </div>
@@ -250,7 +250,7 @@ export function SupportVisual() {
             </span>
             <span className="leading-tight">
               <span className="block text-[0.58rem] font-semibold text-[#14163a]">{t}</span>
-              <span className="block text-[0.5rem] text-[#2b2d63]/60">{s}</span>
+              <span className="block text-[0.5rem] text-[#4a4d68]">{s}</span>
             </span>
           </div>
         ))}
@@ -265,7 +265,7 @@ export function ResultsVisual() {
     <div className="relative mx-auto h-[26rem] w-full max-w-[28rem]">
       <div
         aria-hidden
-        className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember/20 blur-[90px]"
+        className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-ember)_20%,transparent),transparent)]"
       />
       <Laptop className="absolute top-[10%] left-0 w-[88%]" rotate="rotateY(12deg) rotateX(5deg)">
         <div className="size-full bg-gradient-to-br from-[#14163a] to-[#07080f] p-3">
@@ -317,7 +317,7 @@ export function ResultsVisual() {
         </span>
         <span className="leading-tight">
           <span className="block text-[0.62rem] font-semibold text-[#14163a]">Results are in</span>
-          <span className="block text-[0.5rem] text-[#2b2d63]/60">Growth up 38% this month</span>
+          <span className="block text-[0.5rem] text-[#4a4d68]">Growth up 38% this month</span>
         </span>
       </div>
       <span className="absolute top-[6%] right-[10%] grid size-9 animate-float place-items-center rounded-full bg-gradient-brand text-white shadow-[0_14px_30px_-8px_var(--azia-ember)] [animation-delay:2s]">

@@ -47,7 +47,7 @@ export function HeroVisual() {
         className="absolute top-0 left-0 origin-top-left scale-(--s)"
       >
         {/* Glow + orbit rings */}
-        <div className="absolute inset-[12%] animate-pulse-glow rounded-full bg-gradient-to-br from-orange/45 via-ember/20 to-navy/60 blur-[80px]" />
+        <div className="absolute inset-[12%] animate-pulse-glow rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_40%,transparent),color-mix(in_srgb,var(--azia-navy)_35%,transparent)_70%,transparent)]" />
         <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
           <g className="origin-center animate-orbit">
             <circle
@@ -100,7 +100,7 @@ function Dashboard() {
         <span className="size-2 rounded-full bg-[#ff5f57]" />
         <span className="size-2 rounded-full bg-[#febc2e]" />
         <span className="size-2 rounded-full bg-[#28c840]" />
-        <span className="ml-4 rounded-md bg-white/6 px-3 py-1 text-[0.6rem] text-white/45">
+        <span className="ml-4 rounded-md bg-white/6 px-3 py-1 text-[0.6rem] text-white/65">
           app.yourbusiness.com
         </span>
       </div>
@@ -122,7 +122,7 @@ function Dashboard() {
         <div className="flex-1 p-4 pr-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[0.55rem] tracking-[0.18em] text-white/40 uppercase">Overview</p>
+              <p className="text-[0.55rem] tracking-[0.18em] text-white/60 uppercase">Overview</p>
               <p className="font-display text-sm font-semibold text-white">Business performance</p>
             </div>
             <span className="rounded-full border border-white/10 px-2.5 py-1 text-[0.55rem] text-white/60">
@@ -137,7 +137,7 @@ function Dashboard() {
               { k: "Conversion", v: "4.8%", d: "+0.9%" },
             ].map((s) => (
               <div key={s.k} className="rounded-xl border border-white/8 bg-white/[0.03] p-2.5">
-                <p className="text-[0.55rem] text-white/45">{s.k}</p>
+                <p className="text-[0.55rem] text-white/65">{s.k}</p>
                 <p className="mt-1 font-display text-[0.95rem] leading-none font-semibold text-white">
                   {s.v}
                 </p>
@@ -147,7 +147,7 @@ function Dashboard() {
           </div>
 
           <div className="mt-3 rounded-xl border border-white/8 bg-white/[0.03] p-3">
-            <div className="flex items-center justify-between text-[0.55rem] text-white/45">
+            <div className="flex items-center justify-between text-[0.55rem] text-white/65">
               <span>Revenue growth</span>
               <span className="flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-orange" /> This month
@@ -227,7 +227,7 @@ function Phone({ sx, sy }: { sx: MotionValue<number>; sy: MotionValue<number> })
         className="aspect-[9/18.5] rounded-[2.1rem] border-[5px] border-[#1b1d33] bg-[#07080f] p-3 shadow-[0_40px_80px_-18px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_255_255/0.1)]"
       >
         <div className="mx-auto h-1.5 w-14 rounded-full bg-[#1b1d33]" />
-        <p className="mt-4 text-[0.55rem] text-white/45">Good morning,</p>
+        <p className="mt-4 text-[0.55rem] text-white/65">Good morning,</p>
         <p className="font-display text-sm font-semibold text-white">Amara</p>
 
         <div className="mt-3 rounded-2xl bg-gradient-brand p-3.5 shadow-[0_14px_30px_-10px_var(--azia-ember)]">
@@ -243,7 +243,7 @@ function Phone({ sx, sy }: { sx: MotionValue<number>; sy: MotionValue<number> })
           </div>
         </div>
 
-        <p className="mt-3.5 text-[0.55rem] font-semibold tracking-wide text-white/50 uppercase">Recent</p>
+        <p className="mt-3.5 text-[0.55rem] font-semibold tracking-wide text-white/65 uppercase">Recent</p>
         {[
           { n: "Order 4821", a: "+₦85,000", up: true },
           { n: "Hosting plan", a: "-₦12,500", up: false },
@@ -281,7 +281,7 @@ function DeployToast() {
         </span>
         <span className="leading-tight">
           <span className="block text-[0.7rem] font-semibold text-white">Deployment successful</span>
-          <span className="block text-[0.58rem] text-white/50">Live in 42 seconds</span>
+          <span className="block text-[0.58rem] text-white/65">Live in 42 seconds</span>
         </span>
       </motion.div>
     </motion.div>
@@ -302,7 +302,7 @@ function GrowthCard() {
         transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
         className="rounded-2xl border border-white/12 bg-[#101226]/90 p-3.5 shadow-2xl backdrop-blur-xl"
       >
-        <p className="text-[0.58rem] text-white/50">Organic traffic</p>
+        <p className="text-[0.58rem] text-white/65">Organic traffic</p>
         <div className="mt-1 flex items-end justify-between">
           <p className="font-display text-xl leading-none font-semibold text-white">+126%</p>
           <div className="flex h-8 items-end gap-1">

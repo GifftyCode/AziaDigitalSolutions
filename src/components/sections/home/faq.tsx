@@ -20,8 +20,8 @@ export function Faq() {
     <Section id="faq" className="overflow-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute bottom-0 -left-40 size-[30rem] rounded-full bg-orange/10 blur-[150px]" />
-        <div className="absolute top-20 -right-40 size-[30rem] rounded-full bg-navy/40 blur-[150px]" />
+        <div className="absolute bottom-0 -left-40 size-[30rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_10%,transparent),transparent)]" />
+        <div className="absolute top-20 -right-40 size-[30rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_40%,transparent),transparent)]" />
       </div>
 
       <div className="container-page grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">

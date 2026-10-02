@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,11 +9,7 @@ import { cn } from "@/lib/utils";
  */
 export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
-    <Link
-      href="/"
-      aria-label={`${siteConfig.name} home`}
-      className={cn("group inline-flex items-center gap-3", className)}
-    >
+    <Link href="/" className={cn("group inline-flex items-center gap-3", className)}>
       <Image
         src="/brand/azia-mark-dark.png"
         alt=""
@@ -27,7 +22,7 @@ export function Logo({ className, compact }: { className?: string; compact?: boo
         )}
       />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-2xl font-bold tracking-tight text-white">Azia</span>
+        <span className="font-display text-2xl font-bold tracking-tight text-white">Azia</span>{" "}
         <span className="mt-1.5 text-[0.7rem] font-semibold tracking-[0.2em] whitespace-nowrap text-white/85 uppercase">
           Digital Solutions
         </span>

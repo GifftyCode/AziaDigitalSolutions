@@ -139,7 +139,10 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
             fillOpacity="0.94"
           />
         </motion.svg>
-        <div aria-hidden className="absolute inset-[12%] -z-10 rounded-full bg-orange/25 blur-[80px]" />
+        <div
+          aria-hidden
+          className="absolute inset-[12%] -z-10 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_25%,transparent),transparent)]"
+        />
 
         {/* Decoration */}
         <Sparkle className="top-[44%] left-[-9.3%] animate-float" />
@@ -155,19 +158,6 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
         {/* Card stack */}
         <div className="relative z-10 ml-[4%] w-[88%] pb-12 sm:ml-[14.4%] sm:w-[75%]">
           <div
-            role="button"
-            tabIndex={0}
-            aria-label="Show next testimonial"
-            onClick={() => go(1)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
-                e.preventDefault();
-                go(1);
-              } else if (e.key === "ArrowLeft") {
-                e.preventDefault();
-                go(-1);
-              }
-            }}
             className="relative grid w-full cursor-pointer rounded-xl outline-offset-8 select-none"
             aria-live="polite"
           >

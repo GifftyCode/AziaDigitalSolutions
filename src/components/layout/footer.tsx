@@ -12,10 +12,10 @@ const linkClass = "inline-block py-1 text-sm text-fg-muted transition-all hover:
 
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden border-t border-border bg-bg">
+    <footer className="relative isolate overflow-hidden border-t border-border bg-bg cv-auto">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -bottom-52 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-full bg-orange/15 blur-[150px]" />
-        <div className="absolute -top-40 -left-40 size-[32rem] rounded-full bg-navy/40 blur-[140px]" />
+        <div className="absolute -bottom-52 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_15%,transparent),transparent)]" />
+        <div className="absolute -top-40 -left-40 size-[32rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_40%,transparent),transparent)]" />
       </div>
 
       <div className="container-page pt-20 md:pt-28">
