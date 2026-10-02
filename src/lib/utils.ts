@@ -9,3 +9,12 @@ export function absoluteUrl(path = "/") {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   return new URL(path, base).toString();
 }
+
+/** Day number and short weekday for an ISO date, in UTC so server and browser always agree. */
+export function dateBadge(iso: string) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  return {
+    day: String(d.getUTCDate()),
+    weekday: d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }),
+  };
+}
