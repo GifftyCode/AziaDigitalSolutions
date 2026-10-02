@@ -42,3 +42,7 @@ public/brand/          Logo assets
 - **Animation**: use `Reveal` / `RevealGroup` and presets from `src/lib/motion.ts`. Reduced-motion is honoured globally. Prefer CSS animation for anything continuous.
 - **Content**: add services in `src/data/services.ts` - menu, hub, sitemap and service pages derive from it.
 - **Server Components by default**; add `"use client"` only for interactivity.
+
+## Placeholder imagery
+
+Images in `public/placeholders/` are free-to-use stock from [Unsplash](https://unsplash.com/license) and are meant to be replaced with final client or commissioned assets. Replace the file (keep the name) or change the path in the matching data file (for example `src/data/journey.ts`).
