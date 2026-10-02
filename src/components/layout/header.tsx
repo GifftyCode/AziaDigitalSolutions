@@ -19,16 +19,14 @@ export function Header() {
   const { scrollY } = useScroll();
 
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Condense once scrolled; hide on scroll down, reveal on scroll up.
+  // The header stays pinned at all times and condenses once the page moves.
   useMotionValueEvent(scrollY, "change", (latest) => {
     const prev = scrollY.getPrevious() ?? 0;
     setScrolled(latest > 24);
-    setHidden(latest > 480 && latest > prev && !mobileOpen);
     if (latest > prev) setServicesOpen(false);
   });
 
@@ -68,9 +66,7 @@ export function Header() {
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden ? "-110%" : 0 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      <header
         className="fixed inset-x-0 top-0 z-50"
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setServicesOpen(false);
@@ -164,7 +160,7 @@ export function Header() {
             <AnimatePresence>{servicesOpen && <MegaMenu onNavigate={closeAll} />}</AnimatePresence>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>{mobileOpen && <MobileMenu onNavigate={closeAll} />}</AnimatePresence>
     </>
