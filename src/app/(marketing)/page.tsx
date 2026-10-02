@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/home/hero";
 import { Journey } from "@/components/sections/home/journey";
+import { Showcase } from "@/components/sections/home/showcase";
 import { Services } from "@/components/sections/home/services";
 import { TechBar } from "@/components/sections/home/tech-bar";
 
@@ -10,6 +11,7 @@ export default function HomePage() {
       <TechBar />
       <Services />
       <Journey />
+      <Showcase />
     </>
   );
 }
