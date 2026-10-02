@@ -39,7 +39,7 @@ export function HeroVisual() {
       aria-label="Illustration of an analytics dashboard and a mobile payment app, the kind of products Azia builds"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative mx-auto h-[calc(540px*var(--s))] w-[calc(560px*var(--s))] [--s:0.6] sm:[--s:0.85] lg:[--s:1]"
+      className="relative mx-auto h-[calc(540px*var(--s))] w-[calc(560px*var(--s))] [--s:0.62] sm:[--s:0.86] lg:[--s:0.68] xl:[--s:0.86] 2xl:[--s:1]"
     >
       <div
         aria-hidden
@@ -245,16 +245,16 @@ function Phone({ sx, sy }: { sx: MotionValue<number>; sy: MotionValue<number> })
 
         <p className="mt-3.5 text-[0.55rem] font-semibold tracking-wide text-white/50 uppercase">Recent</p>
         {[
-          { n: "Order #4821", a: "+₦85,000", up: true },
-          { n: "Subscription", a: "-₦12,500", up: false },
-          { n: "Order #4820", a: "+₦140,000", up: true },
+          { n: "Order 4821", a: "+₦85,000", up: true },
+          { n: "Hosting plan", a: "-₦12,500", up: false },
+          { n: "Order 4820", a: "+₦140,000", up: true },
         ].map((t) => (
           <div key={t.n} className="mt-2 flex items-center gap-2">
             <span className="grid size-6 place-items-center rounded-full bg-white/8">
               <ArrowDownLeft className={`size-3 ${t.up ? "text-[#4ade80]" : "rotate-180 text-orange"}`} />
             </span>
-            <span className="flex-1 text-[0.58rem] text-white/80">{t.n}</span>
-            <span className="text-[0.58rem] font-semibold text-white">{t.a}</span>
+            <span className="flex-1 text-[0.58rem] whitespace-nowrap text-white/80">{t.n}</span>
+            <span className="text-[0.58rem] font-semibold whitespace-nowrap text-white">{t.a}</span>
           </div>
         ))}
       </motion.div>

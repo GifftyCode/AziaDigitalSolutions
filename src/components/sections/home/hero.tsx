@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
-import { SplitText } from "@/components/motion/split-text";
+import { LineReveal } from "@/components/motion/split-text";
 import { socials } from "@/components/layout/socials";
 import { Button } from "@/components/ui/button";
 import { SilkBackground } from "@/components/ui/silk-background";
@@ -7,7 +7,7 @@ import { HeroVisual } from "./hero-visual";
 
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-svh items-center overflow-hidden pt-32 pb-24 lg:pt-36">
+    <section className="relative isolate flex min-h-svh items-center overflow-hidden pt-36 pb-28 lg:pt-40">
       {/* Atmosphere */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-48 -right-48 size-[46rem] rounded-full bg-orange/15 blur-[160px]" />
@@ -36,8 +36,8 @@ export function Hero() {
         </ul>
       </div>
 
-      <div className="container-page grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
-        <div>
+      <div className="container-page grid items-center gap-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-14 xl:gap-x-24">
+        <div className="max-w-2xl">
           <Reveal variant="fade">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-white/[0.03] py-1.5 pr-4 pl-3 text-xs font-medium text-fg-muted backdrop-blur">
               <span className="relative flex size-2">
@@ -48,19 +48,22 @@ export function Hero() {
             </p>
           </Reveal>
 
-          <h1 className="mt-7 font-display text-[clamp(2.4rem,4.7vw,4.25rem)] leading-[1.04] font-semibold tracking-tight">
-            <SplitText text="Digital solutions that move" delay={0.15} />{" "}
-            <SplitText text="your business forward." delay={0.45} wordClassName="text-gradient-brand" />
+          <h1 className="mt-8 font-display text-[clamp(2.4rem,4.7vw,4.25rem)] leading-[1.04] font-semibold tracking-tight">
+            <LineReveal delay={0.15}>Digital solutions</LineReveal>
+            <LineReveal delay={0.27}>that move your</LineReveal>
+            <LineReveal delay={0.39}>
+              <span className="text-gradient-brand">business forward.</span>
+            </LineReveal>
           </h1>
 
           <Reveal delay={0.9}>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-fg-muted">
+            <p className="mt-8 max-w-lg text-lg leading-relaxed text-fg-muted">
               Azia builds websites, apps and cloud systems, then grows them with design, marketing and
               dependable support. One accountable partner, from the first idea to long-term results.
             </p>
           </Reveal>
 
-          <Reveal delay={1.05} className="mt-10 flex flex-wrap items-center gap-4">
+          <Reveal delay={1.05} className="mt-12 flex flex-wrap items-center gap-4">
             <Button href="/contact#consultation" size="lg" arrow>
               Book a consultation
             </Button>
@@ -70,7 +73,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={1.2}>
-            <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-fg-subtle">
+            <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-sm text-fg-subtle">
               {["Software", "Cloud", "Design", "Growth", "Mentorship"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <span aria-hidden className="size-1 rounded-full bg-orange" />

@@ -154,9 +154,9 @@
 
 @utility container-page {
   width: 100%;
-  max-width: 80rem;
+  max-width: 88rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
 }
 
 @layer base {
