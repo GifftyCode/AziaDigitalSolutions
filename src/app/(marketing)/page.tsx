@@ -1,4 +1,5 @@
 import { Blog } from "@/components/sections/home/blog";
+import { CtaBanner } from "@/components/sections/home/cta-banner";
 import { Faq } from "@/components/sections/home/faq";
 import { Hero } from "@/components/sections/home/hero";
 import { Journey } from "@/components/sections/home/journey";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Testimonials />
       <Faq />
       <Blog />
+      <CtaBanner />
     </>
   );
 }
