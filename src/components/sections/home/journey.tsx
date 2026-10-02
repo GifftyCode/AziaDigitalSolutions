@@ -30,7 +30,7 @@ function StepVisual({ step }: { step: JourneyStep }) {
   return <Visual />;
 }
 
-/** Concentric rings (top right) and satin waves, as in the reference design. */
+/** Concentric rings (top right) and a black satin backdrop, as in the reference design. */
 function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -47,41 +47,15 @@ function Backdrop() {
           />
         ))}
       </svg>
-      <svg
-        viewBox="0 0 1440 1400"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-x-0 top-[22%] h-[78%] w-full opacity-90"
-      >
-        <defs>
-          <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset="0.45" stopColor="#c9ccd9" stopOpacity="0.16" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
-          <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="10" />
-          </filter>
-        </defs>
-        <g filter="url(#soft)">
-          <path
-            d="M-100 300 C 300 120, 700 520, 1100 360 S 1500 420, 1600 380 L1600 560 C 1300 640, 900 700, 500 560 S -100 520, -100 560Z"
-            fill="url(#satin)"
-          />
-          <path
-            d="M-100 620 C 260 440, 760 880, 1180 660 S 1500 640, 1600 640 L1600 860 C 1240 960, 860 1000, 420 860 S -100 820, -100 860Z"
-            fill="url(#satin)"
-          />
-          <path
-            d="M-100 980 C 300 800, 700 1200, 1100 1000 S 1500 980, 1600 960 L1600 1200 C 1200 1300, 800 1320, 380 1180 S -100 1180, -100 1200Z"
-            fill="url(#satin)"
-          />
-        </g>
-        <g fill="none" stroke="#fff" strokeOpacity="0.08">
-          <path d="M-100 300 C 300 120, 700 520, 1100 360 S 1500 420, 1600 380" />
-          <path d="M-100 620 C 260 440, 760 880, 1180 660 S 1500 640, 1600 640" />
-          <path d="M-100 980 C 300 800, 700 1200, 1100 1000 S 1500 980, 1600 960" />
-        </g>
-      </svg>
+      <div className="absolute inset-x-0 top-[18%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]">
+        <Image
+          src="/placeholders/silk-backdrop.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-55"
+        />
+      </div>
     </div>
   );
 }
