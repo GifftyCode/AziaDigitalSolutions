@@ -51,14 +51,14 @@ export default function HomePage() {
         </div>
 
         <Reveal variant="scale" delay={0.2} className="mx-auto">
-          <div className="animate-float rounded-[2rem] bg-white p-8 shadow-[0_0_80px_-10px_var(--azia-orange)]">
+          <div className="animate-float">
             <Image
-              src="/brand/azia-mark.png"
+              src="/brand/azia-mark-dark.png"
               alt="Azia Digital Solutions logo"
-              width={410}
-              height={640}
+              width={512}
+              height={800}
               priority
-              className="h-auto w-48 md:w-60"
+              className="h-auto w-56 drop-shadow-[0_0_60px_rgb(245_138_46/0.35)] md:w-72"
             />
           </div>
         </Reveal>

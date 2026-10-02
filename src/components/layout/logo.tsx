@@ -4,8 +4,9 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Logo lockup. The mark sits on a white tile so its navy details stay legible on the dark theme.
- * The wordmark is live text, so it stays sharp at any size and follows the theme.
+ * Logo lockup on a transparent background.
+ * Uses the dark-theme mark (navy lifted to a soft periwinkle so it stays visible on black).
+ * The wordmark is live text, so it stays sharp at any size.
  */
 export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
@@ -14,24 +15,20 @@ export function Logo({ className, compact }: { className?: string; compact?: boo
       aria-label={`${siteConfig.name} home`}
       className={cn("group inline-flex items-center gap-3", className)}
     >
-      <span
+      <Image
+        src="/brand/azia-mark-dark.png"
+        alt=""
+        width={512}
+        height={800}
+        priority
         className={cn(
-          "grid place-items-center rounded-xl bg-white shadow-[0_0_24px_-6px_var(--azia-orange)] transition-all duration-500 ease-out-expo group-hover:shadow-[0_0_32px_-2px_var(--azia-orange)]",
-          compact ? "size-10" : "size-12",
+          "w-auto drop-shadow-[0_0_14px_rgb(245_138_46/0.35)] transition-all duration-500 ease-out-expo group-hover:scale-105",
+          compact ? "h-10" : "h-14",
         )}
-      >
-        <Image
-          src="/brand/azia-mark.png"
-          alt=""
-          width={410}
-          height={640}
-          priority
-          className={cn("h-auto transition-all duration-500 ease-out-expo", compact ? "w-5" : "w-6")}
-        />
-      </span>
+      />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-xl font-bold tracking-tight text-fg">Azia</span>
-        <span className="mt-1 text-[0.6rem] font-medium tracking-[0.26em] text-fg-muted uppercase">
+        <span className="font-display text-2xl font-bold tracking-tight text-white">Azia</span>
+        <span className="mt-1.5 text-[0.7rem] font-semibold tracking-[0.2em] text-white/85 uppercase">
           Digital Solutions
         </span>
       </span>
