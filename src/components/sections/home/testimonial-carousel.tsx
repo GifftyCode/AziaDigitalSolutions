@@ -11,17 +11,18 @@ const AUTOPLAY_MS = 7000;
 /** Up to this many testimonials get one dot each; beyond it the control becomes a counter. */
 const MAX_DOTS = 7;
 
+/** Thin four-point sparkle with long concave spikes, as in the reference design. */
 function Sparkle({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 40 40"
       aria-hidden
-      className={cn("absolute drop-shadow-[0_0_14px_rgb(255_214_170/0.9)]", className)}
+      className={cn(
+        "absolute aspect-square w-[9.6%] drop-shadow-[0_0_12px_rgb(255_190_120/0.85)]",
+        className,
+      )}
     >
-      <path
-        d="M20 0c1.6 10.4 9.6 18.4 20 20-10.4 1.6-18.4 9.6-20 20-1.6-10.4-9.6-18.4-20-20C10.4 18.4 18.4 10.4 20 0Z"
-        fill="#ffe2bd"
-      />
+      <path d="M20 0Q21.2 18.8 40 20 21.2 21.2 20 40 18.8 21.2 0 20 18.8 18.8 20 0Z" fill="#ffd2a1" />
     </svg>
   );
 }
@@ -141,8 +142,8 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
         <div aria-hidden className="absolute inset-[12%] -z-10 rounded-full bg-orange/25 blur-[80px]" />
 
         {/* Decoration */}
-        <Sparkle className="top-[47%] left-[-3%] size-9 animate-float sm:left-[-6%] sm:size-11" />
-        <Sparkle className="top-[68%] left-[2%] size-6 animate-float [animation-delay:1.6s] sm:left-[3%] sm:size-7" />
+        <Sparkle className="top-[44%] left-[-9.3%] animate-float" />
+        <Sparkle className="top-[62.5%] left-[1.1%] animate-float [animation-delay:1.6s]" />
         <svg viewBox="0 0 40 40" aria-hidden className="absolute -top-1 right-[1%] size-12 text-white/80">
           <g stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
             <path d="M10 30 22 8" />
