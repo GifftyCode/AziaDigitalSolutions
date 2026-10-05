@@ -1,47 +1,46 @@
+import Image from "next/image";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
+import { WaveBackdrop } from "@/components/ui/wave-backdrop";
+import { cn } from "@/lib/utils";
 
 const cards = [
   {
     title: "Vision",
-    numeral: "01",
     text: "To be the digital partner that African businesses choose first, and that the world respects for the quality of what we build.",
+    art: "",
   },
   {
     title: "Mission",
-    numeral: "02",
     text: "To turn ambitious ideas into reliable digital products, with honest advice, clear communication and support that lasts well beyond launch.",
+    art: "hue-rotate-[110deg]",
   },
 ];
 
+/** Two dark panels over the template's wave background, each with the colourful numeral artwork. */
 export function VisionMission() {
   return (
     <Section className="overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-white/[0.05] to-transparent"
-      />
+      <WaveBackdrop variant="b" flip className="inset-y-0" />
       <div className="container-page">
-        <RevealGroup className="grid gap-6 md:grid-cols-2">
+        <RevealGroup className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
           {cards.map((c) => (
             <RevealItem key={c.title}>
-              <article className="relative h-full overflow-hidden rounded-xl border border-border bg-[#0b0b0f] p-8 md:p-10">
-                <span
+              <article className="relative h-full min-h-[22rem] overflow-hidden bg-black/90 p-8 md:p-10">
+                <h2 className="relative font-display text-xl font-bold tracking-wide uppercase">{c.title}</h2>
+                <p className="relative mt-6 max-w-[15.5rem] text-base leading-[1.95] text-fg/70">{c.text}</p>
+                <Image
+                  src="/template/numerals.png"
+                  alt=""
+                  width={460}
+                  height={610}
                   aria-hidden
-                  className="text-gradient-ribbon pointer-events-none absolute -top-4 -right-2 font-display text-[9rem] leading-none font-bold opacity-80 select-none md:text-[11rem]"
-                  style={{
-                    backgroundImage: "linear-gradient(180deg,#f58a2e,#aa5843 45%,#2b2d63)",
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    color: "transparent",
-                  }}
-                >
-                  {c.numeral}
-                </span>
-                <h2 className="relative font-display text-lg font-bold tracking-wide uppercase">{c.title}</h2>
-                <p className="relative mt-4 max-w-[18rem] text-sm leading-relaxed text-fg-muted md:max-w-xs">
-                  {c.text}
-                </p>
+                  sizes="14rem"
+                  className={cn(
+                    "pointer-events-none absolute top-1/2 -right-3 h-[105%] w-auto -translate-y-1/2 [mask-image:linear-gradient(to_right,transparent,#000_30%)] object-contain mix-blend-screen select-none",
+                    c.art,
+                  )}
+                />
               </article>
             </RevealItem>
           ))}
