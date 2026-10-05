@@ -9,7 +9,12 @@ import { ServiceOverview } from "@/components/sections/service/overview";
 import { ServiceProcess } from "@/components/sections/service/process";
 import { RelatedAndCta } from "@/components/sections/service/related";
 import { Tools } from "@/components/sections/service/tools";
+import { GroupFaq } from "@/components/sections/service-group/faq";
+import { GroupHero } from "@/components/sections/service-group/hero";
+import { OtherAreasAndCta } from "@/components/sections/service-group/other-areas";
+import { ServicesInArea } from "@/components/sections/service-group/services-list";
 import { siteConfig } from "@/config/site";
+import { groupContent } from "@/data/group-content";
 import { getServiceContent, serviceContent } from "@/data/service-content";
 import { allServices, serviceGroups } from "@/data/services";
 
@@ -18,11 +23,20 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return serviceContent.map((s) => ({ slug: s.slug }));
+  return [...serviceContent.map((s) => ({ slug: s.slug })), ...serviceGroups.map((g) => ({ slug: g.slug }))];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const g = serviceGroups.find((x) => x.slug === slug);
+  if (g) {
+    return {
+      title: g.title,
+      description: `${g.summary} ${g.services.map((s) => s.title).join(", ")}.`.slice(0, 160),
+      alternates: { canonical: `/services/${slug}` },
+      openGraph: { url: `/services/${slug}`, title: `${g.title} | ${siteConfig.name}` },
+    };
+  }
   const service = allServices.find((s) => s.slug === slug);
   const content = getServiceContent(slug);
   if (!service || !content) return {};
@@ -36,6 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
+  const groupPage = serviceGroups.find((x) => x.slug === slug);
+  if (groupPage) return <GroupPage group={groupPage} />;
   const service = allServices.find((s) => s.slug === slug);
   const content = getServiceContent(slug);
   if (!service || !content) notFound();
@@ -85,6 +101,62 @@ export default async function ServicePage({ params }: Props) {
       <Engagement />
       <ServiceFaq content={content} />
       <RelatedAndCta content={content} />
+    </>
+  );
+}
+
+function GroupPage({ group }: { group: (typeof serviceGroups)[number] }) {
+  const gc = groupContent[group.slug];
+  const url = `${siteConfig.url}/services/${group.slug}`;
+  // One or two of the most useful questions from each service in this area.
+  const faqs = group.services
+    .flatMap((s) => (getServiceContent(s.slug)?.faqs ?? []).slice(0, 1))
+    .slice(0, 5)
+    .map((x) => ({ question: x.q, answer: x.a }));
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: group.title,
+        url,
+        isPartOf: { "@id": `${siteConfig.url}/#website` },
+      },
+      {
+        "@type": "ItemList",
+        itemListElement: group.services.map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: s.title,
+          url: `${siteConfig.url}/services/${s.slug}`,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${siteConfig.url}/services` },
+          { "@type": "ListItem", position: 3, name: group.title, item: url },
+        ],
+      },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <GroupHero group={group} icon={gc.icon} headline={gc.headline} intro={gc.intro} />
+      <ServicesInArea group={group} />
+      <ServiceProcess />
+      <GroupFaq items={faqs} />
+      <OtherAreasAndCta currentSlug={group.slug} />
     </>
   );
 }
