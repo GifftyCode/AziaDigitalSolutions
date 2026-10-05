@@ -1,12 +1,13 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
-import { WaveBackdrop } from "@/components/ui/wave-backdrop";
 import { ServiceFinder } from "./finder";
 
 export function FinderSection() {
   return (
     <Section className="overflow-hidden">
-      <WaveBackdrop variant="a" className="inset-y-0" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute top-1/2 left-1/2 h-[28rem] w-[56rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_7%,transparent),transparent)]" />
+      </div>
       <div className="container-page">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
