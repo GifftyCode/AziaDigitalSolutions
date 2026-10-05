@@ -31,31 +31,12 @@ function StepVisual({ step }: { step: JourneyStep }) {
 }
 
 /** Concentric rings (top right) and the template's wave backgrounds, as in the reference design. */
+/** Two very soft glows, nothing more, so the timeline stays the focus. */
 function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <svg viewBox="0 0 400 400" className="absolute -top-40 -right-56 w-[44rem] text-white/[0.09]">
-        {Array.from({ length: 9 }, (_, i) => (
-          <circle
-            key={i}
-            cx="200"
-            cy="200"
-            r={44 + i * 19}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-        ))}
-      </svg>
-      <div className="absolute inset-x-0 top-[18%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,#000_25%,#000_75%,transparent)]">
-        <Image
-          src="/placeholders/silk-backdrop.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-30"
-        />
-      </div>
+      <div className="absolute -top-20 -right-40 size-[40rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_9%,transparent),transparent)]" />
+      <div className="absolute -bottom-20 -left-40 size-[40rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_45%,transparent),transparent)]" />
     </div>
   );
 }
