@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
-import { WaveBackdrop } from "@/components/ui/wave-backdrop";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { journeySteps, type JourneyStep } from "@/data/journey";
 import { cn } from "@/lib/utils";
@@ -48,8 +47,15 @@ function Backdrop() {
           />
         ))}
       </svg>
-      <WaveBackdrop variant="b" className="top-[16%] h-[34%]" />
-      <WaveBackdrop variant="a" flip className="top-[52%] h-[40%]" />
+      <div className="absolute inset-x-0 top-[18%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,#000_25%,#000_75%,transparent)]">
+        <Image
+          src="/placeholders/silk-backdrop.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-30"
+        />
+      </div>
     </div>
   );
 }
