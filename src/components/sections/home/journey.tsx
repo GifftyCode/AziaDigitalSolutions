@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
+import { WaveBackdrop } from "@/components/ui/wave-backdrop";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { journeySteps, type JourneyStep } from "@/data/journey";
 import { cn } from "@/lib/utils";
@@ -30,7 +31,7 @@ function StepVisual({ step }: { step: JourneyStep }) {
   return <Visual />;
 }
 
-/** Concentric rings (top right) and a black satin backdrop, as in the reference design. */
+/** Concentric rings (top right) and the template's wave backgrounds, as in the reference design. */
 function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -47,15 +48,8 @@ function Backdrop() {
           />
         ))}
       </svg>
-      <div className="absolute inset-x-0 top-[18%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]">
-        <Image
-          src="/placeholders/silk-backdrop.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-55"
-        />
-      </div>
+      <WaveBackdrop variant="b" className="top-[16%] h-[34%]" />
+      <WaveBackdrop variant="a" flip className="top-[52%] h-[40%]" />
     </div>
   );
 }
