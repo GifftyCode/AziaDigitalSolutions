@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
+import { QuestionMark } from "@/components/ui/question-mark";
 import { homeFaqs } from "@/data/faqs";
 
 export function ServicesFaq() {
@@ -14,6 +15,7 @@ export function ServicesFaq() {
           <p className="mt-5 max-w-sm text-lg leading-relaxed text-fg">
             Quick answers about timelines, cost, payments and support. Anything else, just ask.
           </p>
+          <QuestionMark className="mt-8 max-w-sm" />
         </Reveal>
         <Reveal delay={0.1}>
           <FaqAccordion items={homeFaqs} />
