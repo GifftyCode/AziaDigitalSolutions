@@ -46,3 +46,7 @@ public/brand/          Logo assets
 ## Placeholder imagery
 
 Images in `public/placeholders/` are free-to-use stock from [Unsplash](https://unsplash.com/license) and are meant to be replaced with final client or commissioned assets. Replace the file (keep the name) or change the path in the matching data file (for example `src/data/journey.ts`).
+
+## Design assets
+
+`design-assets/` holds source logo files (not served by the site). Production images live in `public/`. Template-derived art is in `public/template/`.

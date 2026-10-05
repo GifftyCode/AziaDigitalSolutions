@@ -7,7 +7,7 @@ import { coreValues } from "@/data/about";
 export function CoreValues() {
   return (
     <Section className="overflow-hidden">
-      <WaveBackdrop variant="a" className="inset-y-0" />
+      <WaveBackdrop className="inset-y-0" />
       <div className="container-page">
         <Reveal className="text-center">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">

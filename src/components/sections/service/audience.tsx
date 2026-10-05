@@ -7,7 +7,7 @@ import type { ServiceContent } from "@/data/service-content";
 export function Audience({ content }: { content: ServiceContent }) {
   return (
     <Section className="overflow-hidden">
-      <WaveBackdrop variant="a" flip className="inset-y-0" />
+      <WaveBackdrop flip className="inset-y-0" />
       <div className="container-page">
         <Reveal className="text-center">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
