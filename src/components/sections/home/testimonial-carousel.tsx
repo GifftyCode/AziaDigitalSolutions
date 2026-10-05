@@ -158,7 +158,8 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
         {/* Card stack */}
         <div className="relative z-10 ml-[4%] w-[88%] pb-12 sm:ml-[14.4%] sm:w-[75%]">
           <div
-            className="relative grid w-full cursor-pointer rounded-xl outline-offset-8 select-none"
+            onClick={() => go(1)}
+            className="relative grid w-full cursor-pointer rounded-xl select-none"
             aria-live="polite"
           >
             {items.map((t, i) => {
