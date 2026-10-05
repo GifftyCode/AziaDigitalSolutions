@@ -53,18 +53,14 @@ export function WhatWeDo() {
         </Reveal>
 
         <Reveal delay={0.1} className="relative order-1 lg:order-2">
-          <svg aria-hidden viewBox="0 0 120 120" className="absolute -top-14 right-0 hidden size-28 sm:block">
-            <circle cx="46" cy="44" r="22" fill="#f58a2e" opacity="0.8" />
-            <circle cx="66" cy="58" r="18" fill="#aa5843" opacity="0.7" />
-            <g stroke="#fff" strokeOpacity="0.18">
-              {Array.from({ length: 7 }, (_, i) => (
-                <path key={i} d={`M${20 + i * 14} 10 L${i * 14 + 50} 110`} />
-              ))}
-              {Array.from({ length: 6 }, (_, i) => (
-                <path key={`h${i}`} d={`M10 ${24 + i * 16} H115`} />
-              ))}
-            </g>
-          </svg>
+          <Image
+            src="/template/deco-grid.png"
+            alt=""
+            width={836}
+            height={954}
+            aria-hidden
+            className="pointer-events-none absolute -top-16 -right-4 hidden h-36 w-auto hue-rotate-[-30deg] sm:block"
+          />
           <h2 className="text-gradient-brand font-display text-3xl font-bold tracking-tight md:text-4xl">
             What we do
           </h2>
