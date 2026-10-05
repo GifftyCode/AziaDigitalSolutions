@@ -15,10 +15,7 @@ export const aboutStats = [
 export const founder = {
   name: "Adaeze Nwosu",
   role: "Founder | CEO",
-  image: {
-    src: "/placeholders/about/founder.jpg",
-    alt: "Portrait of the founder, smiling, in a patterned top",
-  },
+  image: { src: "/template/founder-cutout.png", alt: "Portrait of the founder, smiling, in a black top" },
   paragraphs: [
     "I started Azia because too many good businesses were being let down by technology that looked impressive in a pitch and failed in daily use. I wanted to build a company that treats every project as if it were our own, and that tells clients the truth even when it is not the easy answer.",
     "Today our team designs, builds and runs digital products for ambitious businesses in Nigeria and abroad. We stay close to every client, we explain things in plain language, and we measure our work by the results you can see in your own business.",
@@ -34,13 +31,13 @@ export const teamMembers = [
 ];
 
 export const coreValues = [
-  { title: "Learning and development", icon: "book" },
-  { title: "Quality before speed", icon: "gem" },
-  { title: "Open and inclusive culture", icon: "users" },
-  { title: "Working with new technology", icon: "cpu" },
-  { title: "Local insight, global standards", icon: "globe" },
-  { title: "Honest, constructive feedback", icon: "message" },
-] as const;
+  { title: "Learning and development", icon: "/template/icons/value-1.png" },
+  { title: "Innovation and quality first", icon: "/template/icons/value-2.png" },
+  { title: "Open and inclusive culture", icon: "/template/icons/value-3.png" },
+  { title: "Working with new technology", icon: "/template/icons/value-4.png" },
+  { title: "Global opportunities, local insight", icon: "/template/icons/value-5.png" },
+  { title: "Honest, constructive feedback", icon: "/template/icons/value-6.png" },
+];
 
 /** Platforms the team builds on. Swap for real certifications and awards once the client has them. */
 export const platforms = [
