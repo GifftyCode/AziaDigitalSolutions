@@ -1,39 +1,74 @@
-import { RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { Section } from "@/components/ui/container";
+"use client";
 
-const cards = [
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ScrollWords } from "@/components/motion/scroll-words";
+import { Section } from "@/components/ui/container";
+import { SectionBackdrop } from "@/components/ui/section-backdrop";
+import { cn } from "@/lib/utils";
+
+const statements = [
   {
-    title: "Vision",
+    label: "Vision",
+    index: "01",
     text: "To be the digital partner that African businesses choose first, and that the world respects for the quality of what we build.",
   },
   {
-    title: "Mission",
+    label: "Mission",
+    index: "02",
     text: "To turn ambitious ideas into reliable digital products, with honest advice, clear communication and support that lasts well beyond launch.",
   },
 ];
 
-/** Two calm panels with a brand-gradient edge. Typography does the work, with no artwork. */
+/** One full-width statement. A huge outlined word drifts sideways as you scroll while the text lights up word by word. */
+function Statement({ label, index, text, flip }: (typeof statements)[number] & { flip?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const x = useTransform(scrollYProgress, [0, 1], flip ? ["18%", "-18%"] : ["-18%", "18%"]);
+  const line = useTransform(scrollYProgress, [0.15, 0.5], [0, 1]);
+
+  return (
+    <div ref={ref} className="relative overflow-hidden border-t border-border py-20 md:py-32">
+      <motion.span
+        aria-hidden
+        style={{ x, WebkitTextStroke: "1.5px rgb(255 255 255 / 0.12)" }}
+        className={cn(
+          "pointer-events-none absolute top-1/2 -translate-y-1/2 font-display text-[clamp(7rem,24vw,22rem)] leading-none font-bold tracking-tighter whitespace-nowrap text-transparent select-none",
+          flip ? "right-0" : "left-0",
+        )}
+      >
+        {label.toUpperCase()}
+      </motion.span>
+
+      <div className="relative container-page">
+        <div className={cn("max-w-2xl", flip ? "md:ml-auto" : "")}>
+          <div className="flex items-center gap-4">
+            <span className="font-display text-sm font-semibold tracking-[0.2em] text-orange tabular-nums">
+              {index}
+            </span>
+            <motion.span style={{ scaleX: line }} className="h-px w-24 origin-left bg-gradient-brand" />
+            <h2 className="font-display text-sm font-semibold tracking-[0.3em] uppercase">{label}</h2>
+          </div>
+          <ScrollWords
+            text={text}
+            className="mt-8 font-display text-2xl leading-[1.35] font-medium tracking-tight md:text-4xl"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Vision and Mission as two sweeping editorial statements instead of boxed cards. */
 export function VisionMission() {
   return (
-    <Section>
-      <div className="container-page">
-        <RevealGroup className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-          {cards.map((c) => (
-            <RevealItem key={c.title}>
-              <article className="relative h-full overflow-hidden rounded-2xl border border-border-strong bg-bg-elevated/70 p-8 md:p-12">
-                <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-brand" />
-                <span
-                  aria-hidden
-                  className="absolute -top-24 -right-24 size-64 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_10%,transparent),transparent)]"
-                />
-                <h2 className="relative font-display text-2xl font-bold tracking-wide uppercase">
-                  <span className="text-gradient-brand">{c.title}</span>
-                </h2>
-                <p className="relative mt-6 max-w-md text-lg leading-[1.8] text-fg/80">{c.text}</p>
-              </article>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+    <Section className="overflow-hidden !py-12 md:!py-20">
+      <SectionBackdrop tone="metal" opacity={0.16} />
+      <div>
+        {statements.map((s, i) => (
+          <Statement key={s.label} {...s} flip={i === 1} />
+        ))}
+        <div className="border-t border-border" />
       </div>
     </Section>
   );

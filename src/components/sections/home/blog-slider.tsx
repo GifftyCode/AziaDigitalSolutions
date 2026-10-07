@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Tilt } from "@/components/motion/tilt";
 import { PostCard } from "@/components/blog/post-card";
 import type { Post } from "@/data/posts";
 import { cn } from "@/lib/utils";
@@ -49,7 +50,9 @@ export function BlogSlider({ posts }: { posts: Post[] }) {
             key={post.slug}
             className="shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]"
           >
-            <PostCard post={post} />
+            <Tilt max={4} className="rounded-3xl p-1">
+              <PostCard post={post} />
+            </Tilt>
           </li>
         ))}
       </ul>

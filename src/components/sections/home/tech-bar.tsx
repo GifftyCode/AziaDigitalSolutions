@@ -15,12 +15,12 @@ export function TechBar() {
           <p className="mt-1.5 font-display text-lg font-semibold text-fg">Technologies we build with</p>
         </Reveal>
 
-        <Reveal variant="fade" delay={0.15} className="min-w-0 flex-1">
+        <Reveal variant="fade" delay={0.15} className="w-full max-w-full min-w-0 flex-1">
           <Marquee duration={55}>
             {technologies.map((tech) => (
               <div
                 key={tech.name}
-                className="flex items-center gap-3 text-fg-subtle transition-colors duration-300 hover:text-fg"
+                className="flex items-center gap-3 text-fg-subtle transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:text-orange"
               >
                 {tech.path ? (
                   <svg viewBox="0 0 24 24" aria-hidden className="size-7 fill-current">

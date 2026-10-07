@@ -2,12 +2,14 @@ import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/container";
+import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { serviceGroups } from "@/data/services";
 import { ServicesOrbit } from "./services-orbit";
 
 export function Services() {
   return (
     <Section id="services" className="overflow-hidden">
+      <SectionBackdrop tone="metal" opacity={0.22} />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute top-1/3 -left-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_40%,transparent),transparent)]" />
         <div className="absolute -right-40 bottom-0 size-[30rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_10%,transparent),transparent)]" />

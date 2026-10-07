@@ -1,9 +1,12 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
+import { Parallax } from "@/components/motion/parallax";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { journeySteps, type JourneyStep } from "@/data/journey";
 import { cn } from "@/lib/utils";
+import { TimelineLine } from "./timeline-line";
 import { LaptopsVisual, PhoneVisual, ResultsVisual, SupportVisual } from "./journey-visuals";
 
 const visuals = {
@@ -30,14 +33,16 @@ function StepVisual({ step }: { step: JourneyStep }) {
   return <Visual />;
 }
 
-/** Concentric rings (top right) and the template's wave backgrounds, as in the reference design. */
-/** Two very soft glows, nothing more, so the timeline stays the focus. */
+/** Photographic backdrop (drifting slowly) plus two soft colour glows. */
 function Backdrop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div className="absolute -top-20 -right-40 size-[40rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_9%,transparent),transparent)]" />
-      <div className="absolute -bottom-20 -left-40 size-[40rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_45%,transparent),transparent)]" />
-    </div>
+    <>
+      <SectionBackdrop tone="amber" opacity={0.28} />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-20 -right-40 size-[40rem] animate-pulse-glow rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_10%,transparent),transparent)]" />
+        <div className="absolute -bottom-20 -left-40 size-[40rem] animate-pulse-glow rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-navy)_50%,transparent),transparent)] [animation-delay:2s]" />
+      </div>
+    </>
   );
 }
 
@@ -74,10 +79,7 @@ export function Journey() {
         </Reveal>
 
         <ol className="relative">
-          <span
-            aria-hidden
-            className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-orange to-ember"
-          />
+          <TimelineLine />
           {journeySteps.map((step, i) => {
             const textFirst = i % 2 === 0;
             return (
@@ -89,7 +91,12 @@ export function Journey() {
                   variant="scale"
                   className="absolute top-1/2 left-0 z-10 -translate-x-[calc(50%-2px)] -translate-y-1/2"
                 >
-                  <span className="block size-7 rounded-full border-4 border-orange bg-bg" />
+                  <span className="relative block size-7 rounded-full border-4 border-orange bg-bg">
+                    <span
+                      aria-hidden
+                      className="absolute -inset-2 animate-ping rounded-full border border-orange/50 [animation-duration:3s]"
+                    />
+                  </span>
                 </Reveal>
 
                 <Reveal className={cn(textFirst ? "md:order-1" : "md:order-2")}>
@@ -100,7 +107,9 @@ export function Journey() {
                 </Reveal>
 
                 <Reveal variant="scale" delay={0.1} className={cn(textFirst ? "md:order-2" : "md:order-1")}>
-                  <StepVisual step={step} />
+                  <Parallax speed={28}>
+                    <StepVisual step={step} />
+                  </Parallax>
                 </Reveal>
               </li>
             );

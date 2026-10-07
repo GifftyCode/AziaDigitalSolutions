@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
+import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { homeFaqs } from "@/data/faqs";
 import { FaqIllustration } from "./faq-illustration";
@@ -18,6 +19,7 @@ export function Faq() {
 
   return (
     <Section id="faq" className="overflow-hidden">
+      <SectionBackdrop tone="metal" flip opacity={0.2} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute bottom-0 -left-40 size-[30rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_10%,transparent),transparent)]" />
