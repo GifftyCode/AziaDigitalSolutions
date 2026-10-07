@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ParallaxZoom } from "@/components/motion/parallax";
 import { socials } from "@/components/layout/socials";
 
 /** Opening statement over a grey fade, with a wide architectural photograph. */
@@ -44,14 +45,16 @@ export function AboutHero() {
 
       <div className="container-page mt-12 hero-rise md:mt-16" style={{ ["--d" as string]: "0.25s" }}>
         <div className="relative mx-auto aspect-[16/10] max-w-4xl overflow-hidden md:aspect-[16/9]">
-          <Image
-            src="/placeholders/about/hero.jpg"
-            alt="A lone figure walking beneath a sweeping curved concrete structure"
-            fill
-            priority
-            sizes="(min-width: 1024px) 56rem, 92vw"
-            className="object-cover"
-          />
+          <ParallaxZoom className="absolute inset-0">
+            <Image
+              src="/placeholders/about/hero.jpg"
+              alt="A lone figure walking beneath a sweeping curved concrete structure"
+              fill
+              priority
+              sizes="(min-width: 1024px) 56rem, 92vw"
+              className="object-cover"
+            />
+          </ParallaxZoom>
           <div
             aria-hidden
             className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg to-transparent"

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Tilt } from "@/components/motion/tilt";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
 import { WaveBackdrop } from "@/components/ui/wave-backdrop";
@@ -21,10 +22,12 @@ export function CoreValues() {
         <RevealGroup className="mx-auto mt-14 grid max-w-5xl gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
           {coreValues.map((v) => (
             <RevealItem key={v.title}>
-              <div className="flex h-24 items-center gap-5 overflow-hidden rounded-[0.6rem] border-l-[14px] border-orange bg-white pr-4 pl-5 text-black shadow-lg transition-transform duration-500 ease-out-expo hover:-translate-y-1">
-                <Image src={v.icon} alt="" width={76} height={76} className="size-[3.1rem] shrink-0" />
-                <span className="text-[0.95rem] font-medium">{v.title}</span>
-              </div>
+              <Tilt max={7} className="rounded-[0.6rem]">
+                <div className="flex h-24 items-center gap-5 overflow-hidden rounded-[0.6rem] border-l-[14px] border-orange bg-white pr-4 pl-5 text-black shadow-lg transition-transform duration-500 ease-out-expo hover:-translate-y-1">
+                  <Image src={v.icon} alt="" width={76} height={76} className="size-[3.1rem] shrink-0" />
+                  <span className="text-[0.95rem] font-medium">{v.title}</span>
+                </div>
+              </Tilt>
             </RevealItem>
           ))}
         </RevealGroup>

@@ -1,10 +1,13 @@
 import Image from "next/image";
+import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
+import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { Section } from "@/components/ui/container";
 
 export function WhatWeDo() {
   return (
     <Section className="overflow-hidden">
+      <SectionBackdrop tone="amber" flip opacity={0.16} />
       <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
         <Reveal
           variant="scale"
@@ -21,16 +24,18 @@ export function WhatWeDo() {
               strokeDasharray="2 4"
             />
           </svg>
-          <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-xl">
-            <Image
-              src="/placeholders/about/work-1.jpg"
-              alt="Two colleagues working together in a modern office"
-              fill
-              sizes="(min-width: 768px) 14rem, 45vw"
-              className="object-cover object-right"
-            />
-          </div>
-          <div className="grid gap-4">
+          <Parallax speed={34} className="mt-10">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
+              <Image
+                src="/placeholders/about/work-1.jpg"
+                alt="Two colleagues working together in a modern office"
+                fill
+                sizes="(min-width: 768px) 14rem, 45vw"
+                className="object-cover object-right"
+              />
+            </div>
+          </Parallax>
+          <Parallax speed={-24} className="grid gap-4">
             <div className="relative aspect-[5/4] overflow-hidden rounded-xl">
               <Image
                 src="/placeholders/about/work-2.jpg"
@@ -49,7 +54,7 @@ export function WhatWeDo() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </Parallax>
         </Reveal>
 
         <Reveal delay={0.1} className="relative order-1 lg:order-2">

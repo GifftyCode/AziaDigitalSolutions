@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Tilt } from "@/components/motion/tilt";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
 import { teamMembers } from "@/data/about";
@@ -19,17 +20,19 @@ export function TeamOfExperts() {
         <RevealGroup className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-4">
           {teamMembers.map((m) => (
             <RevealItem key={m.name} className="group text-center">
-              <div
-                className={`relative mx-auto aspect-[5/7] w-full max-w-[12.5rem] overflow-hidden ${frame}`}
-              >
-                <Image
-                  src={m.image}
-                  alt={`${m.name}, ${m.role}`}
-                  fill
-                  sizes="12.5rem"
-                  className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-110"
-                />
-              </div>
+              <Tilt max={8} className="mx-auto w-full max-w-[12.5rem]">
+                <div
+                  className={`relative mx-auto aspect-[5/7] w-full max-w-[12.5rem] overflow-hidden ${frame}`}
+                >
+                  <Image
+                    src={m.image}
+                    alt={`${m.name}, ${m.role}`}
+                    fill
+                    sizes="12.5rem"
+                    className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-110"
+                  />
+                </div>
+              </Tilt>
               <h3 className="mt-6 font-display text-xl font-semibold">{m.name}</h3>
               <p className="mt-3 text-sm font-semibold text-orange">{m.role}</p>
             </RevealItem>

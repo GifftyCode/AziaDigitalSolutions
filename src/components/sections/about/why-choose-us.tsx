@@ -1,11 +1,15 @@
 import Image from "next/image";
+import { CountUp } from "@/components/motion/count-up";
+import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
+import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { Section } from "@/components/ui/container";
 import { aboutStats } from "@/data/about";
 
 export function WhyChooseUs() {
   return (
     <Section className="overflow-hidden">
+      <SectionBackdrop tone="metal" opacity={0.18} />
       <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
         <Reveal>
           <h2 className="font-display text-3xl leading-tight font-bold tracking-tight md:text-4xl">
@@ -27,7 +31,7 @@ export function WhyChooseUs() {
             {aboutStats.map((s) => (
               <div key={s.label}>
                 <dd className="order-2 text-gradient-brand font-display text-4xl font-bold tabular-nums">
-                  {s.value}
+                  <CountUp value={s.value} />
                 </dd>
                 <dt className="mt-1 text-sm font-semibold text-fg">{s.label}</dt>
               </div>
@@ -51,15 +55,17 @@ export function WhyChooseUs() {
               <circle key={r} cx="60" cy="60" r={r} fill="none" stroke="currentColor" strokeWidth="2.5" />
             ))}
           </svg>
-          <div className="relative aspect-square overflow-hidden rounded-3xl">
-            <Image
-              src="/placeholders/about/team.jpg"
-              alt="Five colleagues standing together and smiling"
-              fill
-              sizes="(min-width: 1024px) 36rem, 90vw"
-              className="object-cover"
-            />
-          </div>
+          <Parallax speed={22}>
+            <div className="relative aspect-square overflow-hidden rounded-3xl">
+              <Image
+                src="/placeholders/about/team.jpg"
+                alt="Five colleagues standing together and smiling"
+                fill
+                sizes="(min-width: 1024px) 36rem, 90vw"
+                className="object-cover"
+              />
+            </div>
+          </Parallax>
         </Reveal>
       </div>
     </Section>
