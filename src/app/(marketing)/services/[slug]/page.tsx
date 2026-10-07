@@ -56,6 +56,15 @@ export default async function ServicePage({ params }: Props) {
   const content = getServiceContent(slug);
   if (!service || !content) notFound();
   const group = serviceGroups.find((g) => g.services.some((s) => s.slug === slug))!;
+  // Mix the three layouts across the 19 services so neighbouring pages do not look alike.
+  const i = serviceContent.findIndex((s) => s.slug === slug);
+  const tier = Math.floor(i / 3);
+  const layout = {
+    hero: (i % 3) as 0 | 1 | 2,
+    overview: (tier % 3) as 0 | 1 | 2,
+    caps: ((i + tier) % 3) as 0 | 1 | 2,
+  };
+  const image = { src: `/placeholders/svc/${slug}.jpg`, alt: `${service.title}: a professional at work` };
   const url = `${siteConfig.url}/services/${slug}`;
 
   const jsonLd = {
@@ -92,9 +101,16 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ServiceHero service={service} content={content} groupTitle={group.title} groupSlug={group.slug} />
-      <ServiceOverview service={service} content={content} />
-      <Capabilities service={service} content={content} />
+      <ServiceHero
+        service={service}
+        content={content}
+        groupTitle={group.title}
+        groupSlug={group.slug}
+        variant={layout.hero}
+        image={image}
+      />
+      <ServiceOverview service={service} content={content} variant={layout.overview} image={image} />
+      <Capabilities service={service} content={content} variant={layout.caps} />
       <Audience content={content} />
       <ServiceProcess />
       <Tools content={content} />
