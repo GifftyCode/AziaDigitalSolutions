@@ -21,8 +21,8 @@ export function ContactHero() {
           className="mx-auto mt-7 max-w-2xl hero-rise text-lg leading-relaxed text-fg-muted"
           style={{ ["--d" as string]: "0.18s" }}
         >
-          Request a quote, book a free consultation or simply say hello. We reply within one working day, and
-          you will always hear from a real person.
+          Ask a question, share an idea or simply say hello. We reply within one working day, and you will
+          always hear from a real person.
         </p>
       </div>
     </section>
