@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, FileText, Loader2, Paperclip, X } from "lucide-react";
@@ -445,7 +446,15 @@ export function QuoteForm() {
                     aria-invalid={!!errors.consent}
                   />
                   <span>
-                    I agree that Azia may contact me about this request, as described in the privacy policy.
+                    I agree that Azia may contact me about this request, as described in the{" "}
+                    <Link
+                      href="/legal/privacy"
+                      target="_blank"
+                      className="text-orange underline underline-offset-2 hover:text-fg"
+                    >
+                      privacy policy
+                    </Link>
+                    .
                   </span>
                 </label>
                 {errors.consent && (
