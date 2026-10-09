@@ -10,7 +10,7 @@ export const primaryNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const primaryCta: NavItem = { label: "Get a Quote", href: "/contact#quote" };
+export const primaryCta: NavItem = { label: "Get a Quote", href: "/quote" };
 
 export const legalNav: NavItem[] = [
   { label: "Privacy Policy", href: "/legal/privacy" },

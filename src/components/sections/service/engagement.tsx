@@ -58,7 +58,7 @@ export function Engagement() {
                 </ul>
                 <p className="mt-8 text-sm font-semibold text-fg">Custom quote</p>
                 <Button
-                  href="/contact#quote"
+                  href="/quote"
                   variant={m.featured ? "primary" : "outline"}
                   size="sm"
                   className="mt-3 w-full"

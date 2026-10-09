@@ -28,10 +28,7 @@ export function Footer() {
             <p className="mt-5 max-w-md text-fg-muted">
               Tell us where you want to take the business. We will tell you honestly how we would get there.
             </p>
-            <Link
-              href="/contact#quote"
-              className="group mt-8 inline-flex items-center gap-2 font-medium text-orange"
-            >
+            <Link href="/quote" className="group mt-8 inline-flex items-center gap-2 font-medium text-orange">
               Start a conversation
               <ArrowUpRight
                 aria-hidden

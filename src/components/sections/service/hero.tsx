@@ -98,7 +98,7 @@ function Copy({
         className={cn("mt-10 flex hero-rise flex-wrap gap-4", center && "justify-center")}
         style={{ ["--d" as string]: "0.3s" }}
       >
-        <Button href="/contact#quote" size="lg" arrow>
+        <Button href="/quote" size="lg" arrow>
           Free consultation
         </Button>
         <Button href="/portfolio" size="lg" variant="outline">

@@ -55,7 +55,7 @@ export function GroupHero({
             ))}
           </div>
           <div className="mt-10 flex hero-rise flex-wrap gap-4" style={{ ["--d" as string]: "0.3s" }}>
-            <Button href="/contact#quote" size="lg" arrow>
+            <Button href="/quote" size="lg" arrow>
               Free consultation
             </Button>
             <Button href="#services-in-area" size="lg" variant="outline">

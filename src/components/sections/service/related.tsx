@@ -49,7 +49,7 @@ export function RelatedAndCta({ content }: { content: ServiceContent }) {
               Tell us what you have in mind. We will reply within one working day with honest next steps.
             </p>
             <div className="relative mt-8 flex flex-wrap justify-center gap-4">
-              <Button href="/contact#quote" size="lg" arrow>
+              <Button href="/quote" size="lg" arrow>
                 Request a quote
               </Button>
               <Button href="/contact#consultation" size="lg" variant="outline">
