@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { QuoteHero } from "@/components/sections/quote/hero";
-import { QuoteSection } from "@/components/sections/quote/quote-section";
+import { FormsSection } from "@/components/sections/quote/forms-section";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function QuotePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <QuoteHero />
-      <QuoteSection />
+      <FormsSection />
     </>
   );
 }
