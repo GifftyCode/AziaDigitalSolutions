@@ -5,7 +5,7 @@ import { allServices, serviceGroups } from "@/data/services";
 import { absoluteUrl } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = primaryNav.map((n) => n.href);
+  const staticPaths = [...primaryNav.map((n) => n.href), "/quote"];
   const servicePaths = [
     ...serviceGroups.map((g) => `/services/${g.slug}`),
     ...allServices.map((s) => `/services/${s.slug}`),
