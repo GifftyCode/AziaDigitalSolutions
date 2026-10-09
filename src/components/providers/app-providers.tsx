@@ -2,6 +2,7 @@
 
 import { MotionConfig } from "motion/react";
 import { ReactLenis } from "lenis/react";
+import { ScrollToTop } from "./scroll-to-top";
 
 /**
  * Global client providers.
@@ -12,6 +13,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <ReactLenis root options={{ lerp: 0.1, duration: 1.1, smoothWheel: true, syncTouch: false }}>
+        <ScrollToTop />
         {children}
       </ReactLenis>
     </MotionConfig>
