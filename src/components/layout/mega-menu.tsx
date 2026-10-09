@@ -28,7 +28,7 @@ export function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
               </p>
             </div>
             <Link
-              href="/contact#consultation"
+              href="/quote#consultation"
               onClick={onNavigate}
               className="relative mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-navy-deep transition-transform hover:-translate-y-0.5"
             >

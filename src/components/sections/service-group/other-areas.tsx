@@ -47,7 +47,7 @@ export function OtherAreasAndCta({ currentSlug }: { currentSlug: string }) {
               Tell us your goal and we will point you to the right service, with no obligation.
             </p>
             <div className="relative mt-8 flex flex-wrap justify-center gap-4">
-              <Button href="/contact#consultation" size="lg" arrow>
+              <Button href="/quote#consultation" size="lg" arrow>
                 Book a consultation
               </Button>
               <Button href="/services" size="lg" variant="outline">

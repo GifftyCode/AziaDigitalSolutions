@@ -34,7 +34,7 @@ export function Faq() {
           <p className="mt-5 max-w-md text-lg leading-relaxed text-fg">
             Still not sure if we can really help you? Then simply{" "}
             <Link
-              href="/contact#consultation"
+              href="/quote#consultation"
               className="font-medium text-orange underline decoration-orange/40 underline-offset-4 transition-colors hover:decoration-orange"
             >
               book a free consultation

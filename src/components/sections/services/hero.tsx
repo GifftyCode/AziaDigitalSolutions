@@ -39,7 +39,7 @@ export function ServicesHero() {
           className="mt-10 flex hero-rise flex-wrap justify-center gap-4"
           style={{ ["--d" as string]: "0.28s" }}
         >
-          <Button href="/contact#consultation" size="lg" arrow>
+          <Button href="/quote#consultation" size="lg" arrow>
             Book a consultation
           </Button>
           <Button href="#practice-areas" size="lg" variant="outline">

@@ -52,7 +52,7 @@ export function RelatedAndCta({ content }: { content: ServiceContent }) {
               <Button href="/quote" size="lg" arrow>
                 Request a quote
               </Button>
-              <Button href="/contact#consultation" size="lg" variant="outline">
+              <Button href="/quote#consultation" size="lg" variant="outline">
                 Book a consultation
               </Button>
             </div>

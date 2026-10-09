@@ -66,7 +66,7 @@ export function Hero() {
             className="mt-12 flex hero-rise flex-wrap items-center gap-4"
             style={{ ["--d" as string]: "0.4s" }}
           >
-            <Button href="/contact#consultation" size="lg" arrow>
+            <Button href="/quote#consultation" size="lg" arrow>
               Book a consultation
             </Button>
             <Button href="/portfolio" size="lg" variant="outline">
