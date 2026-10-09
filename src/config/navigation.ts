@@ -16,6 +16,7 @@ export const legalNav: NavItem[] = [
   { label: "Privacy Policy", href: "/legal/privacy" },
   { label: "Terms of Service", href: "/legal/terms" },
   { label: "Cookie Policy", href: "/legal/cookies" },
+  { label: "Hosting and SLA Terms", href: "/legal/sla" },
 ];
 
 export const companyNav: NavItem[] = [
