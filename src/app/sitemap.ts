@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { primaryNav } from "@/config/navigation";
+import { legalDocs } from "@/data/legal";
 import { allServices, serviceGroups } from "@/data/services";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -10,7 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allServices.map((s) => `/services/${s.slug}`),
   ];
 
-  return [...staticPaths, ...servicePaths].map((path) => ({
+  const legalPaths = legalDocs.map((d) => `/legal/${d.slug}`);
+  return [...staticPaths, ...servicePaths, ...legalPaths].map((path) => ({
     url: absoluteUrl(path),
     lastModified: new Date(),
     changeFrequency: path === "/" ? "weekly" : "monthly",
