@@ -5,7 +5,7 @@
  * Until then leads are only logged, so nothing is stored or sent from the website itself.
  */
 export type Lead = {
-  kind: "quote" | "consultation" | "contact";
+  kind: "quote" | "consultation" | "contact" | "mentorship";
   reference: string;
   summary: Record<string, unknown>;
 };
