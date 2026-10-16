@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Pages that are built. Add a path here when its page ships so search engines never see a 404.
-  const live = new Set(["/", "/about", "/services", "/portfolio", "/contact", "/quote"]);
+  const live = new Set(["/", "/about", "/services", "/portfolio", "/mentorship", "/contact", "/quote"]);
   const staticPaths = [...primaryNav.map((n) => n.href), "/quote"].filter((p) => live.has(p));
   const servicePaths = [
     ...serviceGroups.map((g) => `/services/${g.slug}`),
