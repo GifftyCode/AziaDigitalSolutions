@@ -25,3 +25,12 @@ export function trimDescription(text: string, max = 158) {
   const cut = text.slice(0, max);
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:\s]+$/, "") + ".";
 }
+
+/** Shortens a headline for the browser tab and search results: cuts at a colon, comma or word boundary. */
+export function trimTitle(text: string, max = 46) {
+  const first = text.split(/[:,?]/)[0].trim();
+  const base = first.length >= 20 ? first : text;
+  if (base.length <= max) return base;
+  const cut = base.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(" "));
+}
