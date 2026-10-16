@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Send a message or reach Azia Digital Solutions on WhatsApp. Based in Abuja, Nigeria, working with clients worldwide.",
   alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact", title: `Contact | ${siteConfig.name}` },
+  openGraph: { images: ["/opengraph-image"], url: "/contact", title: `Contact | ${siteConfig.name}` },
 };
 
 const jsonLd = {

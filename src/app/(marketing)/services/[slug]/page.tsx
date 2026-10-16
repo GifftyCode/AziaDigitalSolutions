@@ -14,6 +14,7 @@ import { GroupHero } from "@/components/sections/service-group/hero";
 import { OtherAreasAndCta } from "@/components/sections/service-group/other-areas";
 import { ServicesInArea } from "@/components/sections/service-group/services-list";
 import { siteConfig } from "@/config/site";
+import { trimDescription } from "@/lib/utils";
 import { groupContent } from "@/data/group-content";
 import { getServiceContent, serviceContent } from "@/data/service-content";
 import { allServices, serviceGroups } from "@/data/services";
@@ -32,9 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (g) {
     return {
       title: g.title,
-      description: `${g.summary} ${g.services.map((s) => s.title).join(", ")}.`.slice(0, 160),
+      description: trimDescription(`${g.summary} ${g.services.map((s) => s.title).join(", ")}.`),
       alternates: { canonical: `/services/${slug}` },
-      openGraph: { url: `/services/${slug}`, title: `${g.title} | ${siteConfig.name}` },
+      openGraph: {
+        images: ["/opengraph-image"],
+        url: `/services/${slug}`,
+        title: `${g.title} | ${siteConfig.name}`,
+      },
     };
   }
   const service = allServices.find((s) => s.slug === slug);
@@ -42,9 +47,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service || !content) return {};
   return {
     title: `${service.title} in Nigeria`,
-    description: `${content.promise} ${service.summary}`.slice(0, 160),
+    description: trimDescription(`${content.promise} ${service.summary}`),
     alternates: { canonical: `/services/${slug}` },
-    openGraph: { url: `/services/${slug}`, title: `${service.title} | ${siteConfig.name}` },
+    openGraph: {
+      images: ["/opengraph-image"],
+      url: `/services/${slug}`,
+      title: `${service.title} | ${siteConfig.name}`,
+    },
   };
 }
 

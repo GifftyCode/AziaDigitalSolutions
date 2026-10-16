@@ -21,7 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: doc.title,
     description: doc.description,
     alternates: { canonical: `/legal/${slug}` },
-    openGraph: { url: `/legal/${slug}`, title: `${doc.title} | ${siteConfig.name}` },
+    openGraph: {
+      images: ["/opengraph-image"],
+      url: `/legal/${slug}`,
+      title: `${doc.title} | ${siteConfig.name}`,
+    },
   };
 }
 

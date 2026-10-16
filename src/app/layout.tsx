@@ -9,7 +9,10 @@ const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: `${siteConfig.name} | ${siteConfig.tagline}`, template: `%s | ${siteConfig.name}` },
+  title: {
+    default: `${siteConfig.name} | Software, Apps & Cloud in Nigeria`,
+    template: `%s | ${siteConfig.name}`,
+  },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [

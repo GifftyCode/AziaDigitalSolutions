@@ -12,9 +12,9 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Meet Azia Digital Solutions: the team, values and mission behind a Nigerian technology partner building software, apps, design, marketing and cloud systems for ambitious businesses.",
+    "Meet the team, values and mission behind Azia Digital Solutions, a Nigerian technology partner building software, apps, design and cloud systems.",
   alternates: { canonical: "/about" },
-  openGraph: { url: "/about", title: `About Us | ${siteConfig.name}` },
+  openGraph: { images: ["/opengraph-image"], url: "/about", title: `About Us | ${siteConfig.name}` },
 };
 
 const jsonLd = {

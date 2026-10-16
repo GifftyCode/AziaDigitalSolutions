@@ -10,9 +10,9 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Software and app development, UI/UX design, SEO and digital marketing, cloud hosting, payment integration and IT consulting: 19 services from one accountable team in Nigeria.",
+    "Software and app development, UI/UX design, SEO and marketing, cloud hosting, payments and IT consulting: 19 services from one accountable team in Nigeria.",
   alternates: { canonical: "/services" },
-  openGraph: { url: "/services", title: `Services | ${siteConfig.name}` },
+  openGraph: { images: ["/opengraph-image"], url: "/services", title: `Services | ${siteConfig.name}` },
 };
 
 const jsonLd = {

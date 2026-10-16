@@ -18,3 +18,10 @@ export function dateBadge(iso: string) {
     weekday: d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }),
   };
 }
+
+/** Trims text to a search-friendly length without cutting a word in half. */
+export function trimDescription(text: string, max = 158) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:\s]+$/, "") + ".";
+}

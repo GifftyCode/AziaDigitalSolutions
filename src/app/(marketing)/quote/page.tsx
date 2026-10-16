@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Request a clear, itemised quote for your website, app, software, design, marketing or hosting project from Azia Digital Solutions. It takes about three minutes.",
   alternates: { canonical: "/quote" },
-  openGraph: { url: "/quote", title: `Request a Quote | ${siteConfig.name}` },
+  openGraph: { images: ["/opengraph-image"], url: "/quote", title: `Request a Quote | ${siteConfig.name}` },
 };
 
 const jsonLd = {
