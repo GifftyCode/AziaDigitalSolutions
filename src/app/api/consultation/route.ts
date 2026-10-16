@@ -32,10 +32,17 @@ export async function POST(request: Request) {
   if (body.consent !== true) return fail("Please agree to the privacy policy.");
 
   const reference = referenceId("CB");
-  await deliverLead({
+  const ok = await deliverLead({
     kind: "consultation",
     reference,
-    summary: { slot: slot.toISOString(), timezone: clean(body.timezone, 60), topic: clean(body.topic, 120) },
+    contact,
+    summary: {
+      slotUtc: slot.toISOString(),
+      visitorTimezone: clean(body.timezone, 60),
+      topic: clean(body.topic, 120),
+      notes: clean(body.notes, 1000),
+    },
   });
+  if (!ok) return fail("We could not send that just now. Please try again, or email us directly.", 502);
   return NextResponse.json({ ok: true, reference });
 }

@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { deliverLead } from "@/lib/leads";
+import { clientKey, rateLimited } from "@/lib/rate-limit";
+import { referenceId } from "@/lib/validation";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -8,6 +11,11 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * (Brevo, Mailchimp or HubSpot) is connected in the integrations feature.
  */
 export async function POST(request: Request) {
+  if (rateLimited(`news:${clientKey(request)}`, 8))
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again shortly." },
+      { status: 429 },
+    );
   let body: { email?: unknown; company?: unknown };
   try {
     body = await request.json();
@@ -25,5 +33,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Please enter a valid email address." }, { status: 422 });
   }
 
+  const ok = await deliverLead({
+    kind: "newsletter",
+    reference: referenceId("NL"),
+    contact: { email },
+    summary: { source: "website footer" },
+  });
+  if (!ok)
+    return NextResponse.json(
+      { ok: false, error: "We could not subscribe you just now. Please try again." },
+      { status: 502 },
+    );
   return NextResponse.json({ ok: true });
 }

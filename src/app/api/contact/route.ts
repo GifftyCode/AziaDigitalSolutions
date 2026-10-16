@@ -33,6 +33,7 @@ export async function POST(request: Request) {
   if (body.consent !== true) return fail("Please agree to the privacy policy.");
 
   const reference = referenceId("MS");
-  await deliverLead({ kind: "contact", reference, summary: { interest } });
+  const ok = await deliverLead({ kind: "contact", reference, contact, summary: { interest, message } });
+  if (!ok) return fail("We could not send that just now. Please try again, or email us directly.", 502);
   return NextResponse.json({ ok: true, reference });
 }

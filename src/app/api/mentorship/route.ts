@@ -31,10 +31,17 @@ export async function POST(request: Request) {
   if (body.consent !== true) return fail("Please agree to the privacy policy.");
 
   const reference = referenceId("MP");
-  await deliverLead({
+  const ok = await deliverLead({
     kind: "mentorship",
     reference,
-    summary: { track, level: clean(body.level), sponsor: clean(body.sponsor) },
+    contact,
+    summary: {
+      track,
+      level: clean(body.level),
+      sponsor: clean(body.sponsor),
+      goals: clean(body.goals, 2000),
+    },
   });
+  if (!ok) return fail("We could not send that just now. Please try again, or email us directly.", 502);
   return NextResponse.json({ ok: true, reference });
 }

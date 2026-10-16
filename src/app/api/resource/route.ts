@@ -25,6 +25,12 @@ export async function POST(request: Request) {
   const email = clean(body.email, 254);
   if (!EMAIL_RE.test(email)) return fail("Please enter a valid email address.");
   if (body.consent !== true) return fail("Please agree to receive the resource by email.");
-  await deliverLead({ kind: "resource", reference: referenceId("RS"), summary: { resource: id } });
+  const ok = await deliverLead({
+    kind: "resource",
+    reference: referenceId("RS"),
+    contact: { email },
+    summary: { resource: id },
+  });
+  if (!ok) return fail("We could not send that just now. Please try again, or email us directly.", 502);
   return NextResponse.json({ ok: true });
 }

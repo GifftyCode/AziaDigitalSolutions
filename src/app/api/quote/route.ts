@@ -54,10 +54,26 @@ export async function POST(request: Request) {
   }
 
   const reference = referenceId("AZ");
-  await deliverLead({
+  // Answers to the conditional questions (q_...) are included so the team sees the full picture.
+  const answers = Object.fromEntries(
+    [...form.entries()]
+      .filter(([k, v]) => k.startsWith("q_") && typeof v === "string")
+      .map(([k, v]) => [k, clean(v, 120)]),
+  );
+  const ok = await deliverLead({
     kind: "quote",
     reference,
-    summary: { services, businessType: clean(form.get("businessType")), files: files.map((f) => f.name) },
+    contact: { ...contact, company: clean(form.get("company"), 120) },
+    summary: {
+      services,
+      businessType: clean(form.get("businessType")),
+      budget: clean(form.get("budget")),
+      timeline: clean(form.get("timeline")),
+      description: details,
+      ...answers,
+      attachments: files.map((f) => `${f.name} (${Math.round(f.size / 1024)} KB)`),
+    },
   });
+  if (!ok) return fail("We could not send that just now. Please try again, or email us directly.", 502);
   return NextResponse.json({ ok: true, reference });
 }
