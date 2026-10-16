@@ -19,12 +19,10 @@ export const legalNav: NavItem[] = [
   { label: "Hosting and SLA Terms", href: "/legal/sla" },
 ];
 
+/** Footer links. Add Process, Careers and Support here once those pages exist. */
 export const companyNav: NavItem[] = [
   { label: "About Azia", href: "/about" },
-  { label: "Our Process", href: "/process" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Mentorship", href: "/mentorship" },
   { label: "Insights", href: "/insights" },
-  { label: "Careers", href: "/careers" },
-  { label: "Support", href: "/support" },
 ];

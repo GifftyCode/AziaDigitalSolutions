@@ -197,7 +197,7 @@ export function ServicesOrbit({ groups }: { groups: ServiceGroup[] }) {
 
             <Link
               href={`/services/${current.slug}`}
-              className="group/cta mt-7 inline-flex items-center gap-2 text-sm font-semibold text-orange"
+              className="group/cta mt-5 inline-flex items-center gap-2 py-2 text-sm font-semibold text-orange"
             >
               Explore {current.shortTitle}
               <ArrowUpRight

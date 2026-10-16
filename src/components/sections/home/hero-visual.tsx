@@ -39,7 +39,7 @@ export function HeroVisual() {
       aria-label="Illustration of an analytics dashboard and a mobile payment app, the kind of products Azia builds"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative mx-auto h-[calc(540px*var(--s))] w-[calc(560px*var(--s))] [--s:0.62] sm:[--s:0.86] lg:[--s:0.68] xl:[--s:0.86] 2xl:[--s:1]"
+      className="relative mx-auto h-[calc(540px*var(--s))] w-[calc(560px*var(--s))] [--s:0.5] min-[400px]:[--s:0.62] sm:[--s:0.86] lg:[--s:0.68] xl:[--s:0.86] 2xl:[--s:1]"
     >
       <div
         aria-hidden

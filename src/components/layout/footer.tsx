@@ -102,7 +102,10 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-fg-muted">
               <li className="flex gap-3">
                 <Mail className="mt-0.5 size-4 shrink-0 text-orange" aria-hidden />
-                <a href={`mailto:${siteConfig.contact.email}`} className="transition-colors hover:text-fg">
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="inline-block py-1.5 transition-colors hover:text-fg"
+                >
                   {siteConfig.contact.email}
                 </a>
               </li>
@@ -110,7 +113,7 @@ export function Footer() {
                 <Phone className="mt-0.5 size-4 shrink-0 text-orange" aria-hidden />
                 <a
                   href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                  className="transition-colors hover:text-fg"
+                  className="inline-block py-1.5 transition-colors hover:text-fg"
                 >
                   {siteConfig.contact.phone}
                 </a>
@@ -145,7 +148,7 @@ export function Footer() {
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {legalNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="transition-colors hover:text-fg">
+                <Link href={item.href} className="inline-block py-2.5 transition-colors hover:text-fg">
                   {item.label}
                 </Link>
               </li>

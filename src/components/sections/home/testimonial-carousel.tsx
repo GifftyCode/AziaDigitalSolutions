@@ -74,7 +74,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
                 aria-label={`Testimonial from ${t.name}`}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "size-2.5 rounded-full transition-all duration-500",
+                  "relative size-2.5 rounded-full transition-all duration-500 before:absolute before:-inset-3 before:content-['']",
                   i === active ? "scale-125 bg-orange" : "bg-white hover:bg-white/70",
                 )}
               />
