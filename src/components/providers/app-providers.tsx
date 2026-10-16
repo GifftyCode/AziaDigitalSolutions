@@ -2,6 +2,9 @@
 
 import { MotionConfig } from "motion/react";
 import { ReactLenis } from "lenis/react";
+import { ConsentProvider } from "@/components/consent/consent-provider";
+import { CookieBanner } from "@/components/consent/cookie-banner";
+import { Trackers } from "@/components/consent/trackers";
 import { ScrollToTop } from "./scroll-to-top";
 
 /**
@@ -13,8 +16,12 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <ReactLenis root options={{ lerp: 0.1, duration: 1.1, smoothWheel: true, syncTouch: false }}>
-        <ScrollToTop />
-        {children}
+        <ConsentProvider>
+          <ScrollToTop />
+          {children}
+          <CookieBanner />
+          <Trackers />
+        </ConsentProvider>
       </ReactLenis>
     </MotionConfig>
   );

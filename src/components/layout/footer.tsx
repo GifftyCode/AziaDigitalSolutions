@@ -5,6 +5,7 @@ import { companyNav, legalNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { serviceGroups } from "@/data/services";
 import { Logo } from "./logo";
+import { CookieSettingsButton } from "@/components/consent/cookie-banner";
 import { NewsletterForm } from "./newsletter-form";
 import { socials } from "./socials";
 
@@ -153,6 +154,9 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className="inline-block py-2.5 transition-colors hover:text-fg" />
+            </li>
           </ul>
         </div>
       </div>
