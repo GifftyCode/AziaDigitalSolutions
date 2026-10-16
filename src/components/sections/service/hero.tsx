@@ -65,11 +65,11 @@ function Copy({
           center && "justify-center",
         )}
       >
-        <Link href="/services" className="transition-colors hover:text-fg">
+        <Link href="/services" className="inline-block py-1.5 transition-colors hover:text-fg">
           Services
         </Link>
         <ChevronRight className="size-3.5" aria-hidden />
-        <Link href={`/services/${groupSlug}`} className="transition-colors hover:text-fg">
+        <Link href={`/services/${groupSlug}`} className="inline-block py-1.5 transition-colors hover:text-fg">
           {groupTitle}
         </Link>
       </nav>

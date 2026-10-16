@@ -28,7 +28,7 @@ export function GroupHero({
       <div className="container-page grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <nav aria-label="Breadcrumb" className="flex hero-rise items-center gap-1.5 text-sm text-fg-muted">
-            <Link href="/services" className="transition-colors hover:text-fg">
+            <Link href="/services" className="inline-block py-1.5 transition-colors hover:text-fg">
               Services
             </Link>
             <ChevronRight className="size-3.5" aria-hidden />
