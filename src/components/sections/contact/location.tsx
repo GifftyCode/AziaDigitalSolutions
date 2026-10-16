@@ -34,7 +34,7 @@ export function Location() {
               href={maps}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-8 inline-flex items-center gap-2 font-semibold text-orange"
+              className="group mt-6 inline-flex items-center gap-2 py-2 font-semibold text-orange"
             >
               Open in Google Maps{" "}
               <ArrowUpRight
