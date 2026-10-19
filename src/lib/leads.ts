@@ -71,6 +71,8 @@ async function sendEmails(lead: Lead) {
         body: JSON.stringify({
           from,
           to: [visitor],
+          // Replies to the acknowledgement reach the team inbox, not a no-reply address.
+          reply_to: to,
           subject: `We have your ${labels[lead.kind].toLowerCase()} (${lead.reference})`,
           text: `Hello ${lead.contact?.name?.split(" ")[0] ?? "there"},\n\nThank you for getting in touch with ${siteConfig.name}. We have received your ${labels[lead.kind].toLowerCase()} and will reply within one working day.\n\nYour reference: ${lead.reference}\n\nWarm regards,\nThe ${siteConfig.shortName} team`,
         }),
