@@ -10,7 +10,7 @@ import { siteConfig } from "@/config/site";
  * With nothing configured (local development) leads are only logged, and delivery counts as successful.
  * If a channel is configured and every channel fails, delivery fails so the visitor is told and can use another route.
  */
-export type LeadKind = "quote" | "consultation" | "contact" | "mentorship" | "resource" | "newsletter";
+export type LeadKind = "quote" | "consultation" | "contact" | "mentorship" | "resource" | "newsletter" | "careers";
 export type Lead = {
   kind: LeadKind;
   reference: string;
@@ -25,6 +25,7 @@ const labels: Record<LeadKind, string> = {
   mentorship: "Mentorship application",
   resource: "Guide request",
   newsletter: "Newsletter signup",
+  careers: "Job application",
 };
 
 const TIMEOUT_MS = 8000;
