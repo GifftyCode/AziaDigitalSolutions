@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/portfolio",
     "/mentorship",
+  "/process",
     "/insights",
     "/contact",
     "/quote",

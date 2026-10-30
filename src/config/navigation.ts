@@ -4,6 +4,7 @@ export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Our Process", href: "/process" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Mentorship", href: "/mentorship" },
   { label: "Insights", href: "/insights" },
