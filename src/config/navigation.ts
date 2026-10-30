@@ -20,7 +20,7 @@ export const legalNav: NavItem[] = [
   { label: "Hosting and SLA Terms", href: "/legal/sla" },
 ];
 
-/** Footer links. Add Support here once that page exists. */
+/** Footer links. */
 export const companyNav: NavItem[] = [
   { label: "About Azia", href: "/about" },
   { label: "Our Process", href: "/process" },
@@ -28,4 +28,5 @@ export const companyNav: NavItem[] = [
   { label: "Mentorship", href: "/mentorship" },
   { label: "Insights", href: "/insights" },
   { label: "Careers", href: "/careers" },
+  { label: "Client Support", href: "/support" },
 ];
