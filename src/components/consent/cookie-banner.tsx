@@ -127,6 +127,7 @@ function Panel() {
               Choose what you are happy with. You can change this at any time from the footer. See our{" "}
               <Link
                 href="/legal/cookies"
+                prefetch={false}
                 onClick={closePanel}
                 className="text-orange underline underline-offset-2"
               >
@@ -217,7 +218,7 @@ export function CookieBanner() {
                   <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
                     We use essential cookies to run the site. With your permission we also use analytics and
                     marketing cookies to improve it.{" "}
-                    <Link href="/legal/cookies" className="text-orange underline underline-offset-2">
+                    <Link href="/legal/cookies" prefetch={false} className="text-orange underline underline-offset-2">
                       Read our Cookie Policy
                     </Link>
                     .

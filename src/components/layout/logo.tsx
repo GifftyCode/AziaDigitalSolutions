@@ -7,9 +7,17 @@ import { cn } from "@/lib/utils";
  * Uses the dark-theme mark (navy lifted to a soft periwinkle so it stays visible on black).
  * The wordmark is live text, so it stays sharp at any size.
  */
-export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
+export function Logo({
+  className,
+  compact,
+  prefetch,
+}: {
+  className?: string;
+  compact?: boolean;
+  prefetch?: boolean;
+}) {
   return (
-    <Link href="/" className={cn("group inline-flex items-center gap-3", className)}>
+    <Link href="/" prefetch={prefetch} className={cn("group inline-flex items-center gap-3", className)}>
       <Image
         src="/brand/azia-mark-dark.png"
         alt=""
