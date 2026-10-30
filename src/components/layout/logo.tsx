@@ -16,6 +16,7 @@ export function Logo({ className, compact }: { className?: string; compact?: boo
         width={512}
         height={800}
         priority
+        sizes="48px"
         className={cn(
           "w-auto drop-shadow-[0_0_14px_rgb(245_138_46/0.35)] transition-all duration-500 ease-out-expo group-hover:scale-105",
           compact ? "h-10" : "h-14",
