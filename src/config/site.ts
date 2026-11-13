@@ -8,7 +8,7 @@ export const siteConfig = {
   locale: "en",
   // TODO(client): replace placeholders once confirmed
   contact: {
-    email: "contact@aziadigitalsolutions.space",
+    email: "contact@azia.space",
     phone: "+234 000 000 0000",
     whatsapp: "2340000000000",
     address: "Abuja, Nigeria",
