@@ -3,16 +3,10 @@ import { Tilt } from "@/components/motion/tilt";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { Section } from "@/components/ui/container";
-import { socials } from "@/components/layout/socials";
-import { founder } from "@/data/about";
+import { PersonSocials } from "@/components/ui/person-socials";
+import { founder } from "@/data/team";
 
-const iconColor: Record<string, string> = {
-  LinkedIn: "text-[#0a66c2]",
-  Instagram: "text-[#d6249f]",
-  X: "text-black",
-};
-
-/** Brand-gradient card with a grayscale cut-out that breaks out of the top and side, as in the template. */
+/** Brand-gradient card with a grayscale cut-out that turns to colour on hover, as in the template. */
 export function FounderWords() {
   return (
     <Section>
@@ -20,7 +14,7 @@ export function FounderWords() {
       <div className="container-page grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
         <Reveal variant="scale" className="mx-auto w-full max-w-[27rem] pt-16 pr-8">
           <Tilt max={5} className="rounded-xl">
-            <div className="relative aspect-[432/594] rounded-xl bg-gradient-to-b from-[#ffb347] via-orange to-[#f07a1a]">
+            <div className="group/founder relative aspect-[432/594] rounded-xl bg-gradient-to-b from-[#ffb347] via-orange to-[#f07a1a]">
               {/* Blobs */}
               <svg aria-hidden viewBox="0 0 200 160" className="absolute top-[8%] left-[6%] w-[44%]">
                 <path d="M44 6c14-6 26 8 28 22 2 14 10 26 2 38-10 12-30 6-36-8-6-12-8-46 6-52Z" fill="#000" />
@@ -37,7 +31,7 @@ export function FounderWords() {
                 width={900}
                 height={1051}
                 sizes="(min-width: 1024px) 28rem, 90vw"
-                className="absolute bottom-[19%] left-0 z-10 w-full max-w-none"
+                className="absolute bottom-[19%] left-0 z-10 w-full max-w-none grayscale transition-[filter] duration-700 group-hover/founder:grayscale-0"
               />
 
               <div className="absolute inset-x-0 bottom-0 z-20 h-[19%] px-[8%]">
@@ -47,19 +41,11 @@ export function FounderWords() {
                     <p className="font-display text-xl font-bold md:text-2xl">{founder.name}</p>
                     <p className="mt-1 text-base font-semibold text-black/70">{founder.role}</p>
                   </div>
-                  <ul className="flex gap-2.5">
-                    {socials.slice(0, 3).map(({ label, href, Icon }) => (
-                      <li key={label}>
-                        <a
-                          href={href}
-                          aria-label={`${founder.name} on ${label}`}
-                          className={`grid size-8 place-items-center rounded-full bg-white ${iconColor[label] ?? ""}`}
-                        >
-                          <Icon className="size-4" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  <PersonSocials
+                    name={founder.name}
+                    socials={founder.socials}
+                    linkClassName="bg-white text-[#14090a] hover:bg-[#14090a] hover:text-white"
+                  />
                 </div>
               </div>
             </div>

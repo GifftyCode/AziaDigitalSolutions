@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import { siteConfig } from "@/config/site";
+import { founder } from "@/data/team";
 import "./globals.css";
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
@@ -64,6 +65,12 @@ const jsonLd = {
       description: siteConfig.description,
       email: siteConfig.contact.email,
       telephone: siteConfig.contact.phone,
+      founder: {
+        "@type": "Person",
+        name: founder.name,
+        jobTitle: founder.role,
+        sameAs: founder.socials.map((s) => s.href),
+      },
     },
     {
       "@type": "ProfessionalService",

@@ -2,10 +2,19 @@ import Image from "next/image";
 import { Tilt } from "@/components/motion/tilt";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
-import { teamMembers } from "@/data/about";
+import { PersonSocials } from "@/components/ui/person-socials";
+import { teamMembers, type TeamTone } from "@/data/team";
 
 /** Frame shape from the template: a large curve top left, tighter curves elsewhere. */
 const frame = "rounded-[40%_14%_15%_15%/29%_10%_11%_11%]";
+
+/** Brand-ribbon gradients behind each cut-out portrait. */
+const tones: Record<TeamTone, string> = {
+  indigo: "from-[#463859] to-[#71464f]",
+  ember: "from-[#aa5843] to-[#f58a2e]",
+  navy: "from-[#2b2d63] to-[#463859]",
+  plum: "from-[#71464f] to-[#e8452a]",
+};
 
 export function TeamOfExperts() {
   return (
@@ -22,19 +31,25 @@ export function TeamOfExperts() {
             <RevealItem key={m.name} className="group text-center">
               <Tilt max={8} className="mx-auto w-full max-w-[12.5rem]">
                 <div
-                  className={`relative mx-auto aspect-[5/7] w-full max-w-[12.5rem] overflow-hidden ${frame}`}
+                  className={`relative mx-auto aspect-[5/7] w-full max-w-[12.5rem] overflow-hidden bg-gradient-to-b ${tones[m.tone]} ${frame}`}
                 >
                   <Image
                     src={m.image}
                     alt={`${m.name}, ${m.role}`}
                     fill
                     sizes="12.5rem"
-                    className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-110"
+                    className="origin-bottom object-cover object-bottom transition-transform duration-[900ms] ease-out-expo group-hover:scale-105"
                   />
                 </div>
               </Tilt>
               <h3 className="mt-6 font-display text-xl font-semibold">{m.name}</h3>
-              <p className="mt-3 text-sm font-semibold text-orange">{m.role}</p>
+              <p className="mt-2 text-sm font-semibold text-orange">{m.role}</p>
+              <PersonSocials
+                name={m.name}
+                socials={m.socials}
+                className="mt-3 justify-center"
+                linkClassName="text-fg-muted hover:bg-white/10 hover:text-orange"
+              />
             </RevealItem>
           ))}
         </RevealGroup>
