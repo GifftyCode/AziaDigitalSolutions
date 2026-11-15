@@ -65,6 +65,7 @@ const jsonLd = {
       description: siteConfig.description,
       email: siteConfig.contact.email,
       telephone: siteConfig.contact.phone,
+      sameAs: [siteConfig.social.linkedin, siteConfig.social.x],
       founder: {
         "@type": "Person",
         name: founder.name,

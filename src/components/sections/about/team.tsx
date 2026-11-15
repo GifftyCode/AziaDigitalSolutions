@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Tilt } from "@/components/motion/tilt";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/container";
-import { PersonSocials } from "@/components/ui/person-socials";
 import { teamMembers, type TeamTone } from "@/data/team";
 
 /** Frame shape from the template: a large curve top left, tighter curves elsewhere. */
@@ -43,13 +42,7 @@ export function TeamOfExperts() {
                 </div>
               </Tilt>
               <h3 className="mt-6 font-display text-xl font-semibold">{m.name}</h3>
-              <p className="mt-2 text-sm font-semibold text-orange">{m.role}</p>
-              <PersonSocials
-                name={m.name}
-                socials={m.socials}
-                className="mt-3 justify-center"
-                linkClassName="text-fg-muted hover:bg-white/10 hover:text-orange"
-              />
+              <p className="mt-3 text-sm font-semibold text-orange">{m.role}</p>
             </RevealItem>
           ))}
         </RevealGroup>

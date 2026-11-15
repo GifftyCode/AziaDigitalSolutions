@@ -58,8 +58,8 @@ export function WhyChooseUs() {
           <Parallax speed={22}>
             <div className="relative aspect-square overflow-hidden rounded-3xl">
               <Image
-                src="/placeholders/about/team.jpg"
-                alt="Five colleagues standing together and smiling"
+                src="/team/group.webp"
+                alt="The Azia team: founder Uloka Ngozi with David, Christianah, Amarachi and Samson"
                 fill
                 sizes="(min-width: 1024px) 36rem, 90vw"
                 className="object-cover"
