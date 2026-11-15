@@ -83,6 +83,7 @@
   --animate-drift: drift 18s ease-in-out infinite alternate;
   --animate-scroll-cue: scroll-cue 2.2s ease-in-out infinite;
   --animate-track-run: track-run 5s ease-in-out infinite;
+  --animate-dash-flow: dash-flow 2.4s linear infinite;
 
   @keyframes marquee {
     to {
@@ -109,6 +110,11 @@
     }
     to {
       transform: translate3d(2%, -2%, 0) scale(1.06);
+    }
+  }
+  @keyframes dash-flow {
+    to {
+      stroke-dashoffset: -22;
     }
   }
   @keyframes track-run {

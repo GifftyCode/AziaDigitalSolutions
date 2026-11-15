@@ -90,12 +90,12 @@ export function Header() {
           <div className="container-page flex items-center justify-between gap-6">
             <Logo compact={scrolled} className="relative z-50" />
 
-            <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+            <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
               {primaryNav.map((item) => {
                 const active = isActive(item.href);
                 const isServices = item.href === "/services";
                 const linkClasses = cn(
-                  "relative inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "relative inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors",
                   active || (isServices && servicesOpen) ? "text-orange" : "text-fg-muted hover:text-fg",
                 );
 
@@ -136,7 +136,7 @@ export function Header() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-menu"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                className="grid size-11 place-items-center rounded-full border border-border-strong lg:hidden"
+                className="grid size-11 place-items-center rounded-full border border-border-strong xl:hidden"
               >
                 <span className="relative block h-3 w-5">
                   <span

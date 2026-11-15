@@ -27,7 +27,7 @@ export function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
         clipPath: "circle(0% at calc(100% - 2.5rem) 2.5rem)",
         transition: { duration: 0.45, ease: easeOutExpo },
       }}
-      className="fixed inset-0 z-40 overflow-y-auto bg-bg lg:hidden"
+      className="fixed inset-0 z-40 overflow-y-auto bg-bg xl:hidden"
     >
       <div
         aria-hidden

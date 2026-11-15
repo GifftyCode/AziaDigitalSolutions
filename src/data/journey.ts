@@ -1,31 +1,61 @@
-export type JourneyStep = {
-  id: "analysis" | "design" | "development" | "results";
-  title: string;
-  text: string;
-  /** Optional path to a downloaded render in /public. When set it replaces the built-in visual. */
-  image?: { src: string; alt: string; width: number; height: number };
+export type ModelStep = {
+  id: string;
+  /** Coloured first line of the card. */
+  label: string;
+  /** Second line of the card. */
+  sub: string;
+  /** Short plain-language summary, shown on small screens and read by screen readers. */
+  summary: string;
+  image: { src: string; alt: string };
 };
 
-/** The four phases shown on the home page. The full eight-step process lives in process.ts. */
-export const journeySteps: JourneyStep[] = [
+/** The six stages shown on the home page "How we work" flow. The full eight-stage process lives in process.ts. */
+export const modelSteps: ModelStep[] = [
   {
-    id: "analysis",
-    title: "Discovery and analysis",
-    text: "Before you invest in a new app or website, we study your business, your customers and your market. We make sure the idea is the right one, so every project we take on starts with a clear path to success.",
+    id: "discovery",
+    label: "Discovery",
+    sub: "Workshops",
+    summary:
+      "We study your business, your customers and your market, so the idea is the right one before we build.",
+    image: { src: "/placeholders/svc/it-consultancy.jpg", alt: "A team planning on a whiteboard" },
   },
   {
     id: "design",
-    title: "UX/UI design and prototype",
-    text: "A great product starts with a great blueprint. Our designers shape intuitive interfaces and clickable prototypes, so you can see and test the experience long before development begins.",
+    label: "Product",
+    sub: "Design",
+    summary:
+      "Designers shape intuitive interfaces and clickable prototypes you can test before development begins.",
+    image: { src: "/placeholders/svc/ui-ux-design.jpg", alt: "A designer sketching an interface" },
   },
   {
-    id: "development",
-    title: "Development and support",
-    text: "Our engineers build with modern, scalable technology and ship in short sprints with regular demos. After launch we stay with you through hosting, updates and support, so you are never left on your own.",
+    id: "build",
+    label: "Software",
+    sub: "Build",
+    summary: "Engineers build with modern, scalable technology and ship in short sprints with regular demos.",
+    image: { src: "/placeholders/svc/software-development.jpg", alt: "A developer writing code" },
   },
   {
-    id: "results",
-    title: "Growth and results",
-    text: "Launch is the start of the story. We track the numbers that matter, refine what works and keep improving, so your product keeps delivering real results and happy customers.",
+    id: "testing",
+    label: "Quality",
+    sub: "Testing",
+    summary:
+      "Every release is checked for speed, security and accessibility on real phones and slow networks.",
+    image: { src: "/placeholders/svc/mobile-app-development.jpg", alt: "An app being tested on a phone" },
+  },
+  {
+    id: "launch",
+    label: "Cloud",
+    sub: "Launch",
+    summary:
+      "We go live with monitoring in place and a rollback plan ready, and stay close through the first days.",
+    image: { src: "/placeholders/svc/cloud-hosting-solutions.jpg", alt: "Cloud hosting and security" },
+  },
+  {
+    id: "growth",
+    label: "Growth",
+    sub: "Marketing",
+    summary:
+      "We track the numbers that matter, refine what works and keep improving, so results keep coming.",
+    image: { src: "/placeholders/svc/web-app-development.jpg", alt: "An analytics dashboard" },
   },
 ];
