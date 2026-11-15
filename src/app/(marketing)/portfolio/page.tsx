@@ -8,7 +8,7 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Portfolio and Case Studies",
   description:
-    "See the websites, apps and systems Azia Digital Solutions builds for businesses in Nigeria and abroad, and the results they deliver.",
+    "See the websites, apps and platforms Azia Digital Solutions has built for schools, foundations, communities and businesses in Nigeria.",
   alternates: { canonical: "/portfolio" },
   openGraph: { images: ["/opengraph-image"], url: "/portfolio", title: `Portfolio | ${siteConfig.name}` },
 };

@@ -3,6 +3,7 @@ import { Marquee } from "@/components/motion/marquee";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { showcaseRows } from "@/data/showcase";
+import { cn } from "@/lib/utils";
 
 /** Two counter-moving rows of project shots with a centred label, as in the reference design. */
 export function Showcase() {
@@ -28,12 +29,20 @@ export function Showcase() {
                   className="group/card w-44 shrink-0 rounded-2xl border border-border-strong bg-[#0b0b0f] p-1.5 transition-all duration-500 ease-out-expo hover:-translate-y-3 hover:scale-[1.06] hover:border-orange/60 hover:shadow-[0_30px_60px_-20px_rgb(245_138_46/0.45)] sm:w-56 md:w-60"
                 >
                   <Image
+                    quality={85}
                     src={item.src}
                     alt={item.alt}
                     width={640}
                     height={800}
-                    sizes="(min-width: 768px) 15rem, 11rem"
-                    className="aspect-[5/6] w-full rounded-xl object-cover"
+                    sizes={
+                      item.fit === "phone"
+                        ? "(min-width: 768px) 15rem, 11rem"
+                        : "(min-width: 768px) 30rem, 22rem"
+                    }
+                    className={cn(
+                      "aspect-[5/6] w-full rounded-xl object-cover",
+                      item.fit === "phone" ? "object-top" : "object-left-top",
+                    )}
                   />
                 </div>
               ))}

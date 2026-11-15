@@ -22,8 +22,8 @@ export function NextAndCta({ p }: { p: Project }) {
                 src={nxt.image.src}
                 alt=""
                 fill
-                sizes="(min-width: 1280px) 80rem, 94vw"
-                className="object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
+                sizes="(min-width: 1440px) 1360px, 94vw"
+                className="object-cover object-top transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
               />
               <div
                 aria-hidden

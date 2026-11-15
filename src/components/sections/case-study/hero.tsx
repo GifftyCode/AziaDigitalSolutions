@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { ParallaxZoom } from "@/components/motion/parallax";
 import { SectionBackdrop } from "@/components/ui/section-backdrop";
 import { allServices } from "@/data/services";
@@ -37,6 +37,20 @@ export function CaseHero({ p }: { p: Project }) {
         >
           {p.summary}
         </p>
+        {p.live && (
+          <div className="mt-8 hero-rise" style={{ ["--d" as string]: "0.24s" }}>
+            <a
+              href={p.live.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-brand px-7 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_var(--azia-ember)] transition-transform hover:-translate-y-0.5"
+            >
+              {p.live.label}
+              <ArrowUpRight className="size-4" aria-hidden />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        )}
         <dl
           className="mt-10 grid max-w-3xl hero-rise grid-cols-2 gap-6 border-t border-border pt-8 sm:grid-cols-3"
           style={{ ["--d" as string]: "0.28s" }}
@@ -65,22 +79,20 @@ export function CaseHero({ p }: { p: Project }) {
           </div>
         </dl>
         <div
-          className="relative mt-12 aspect-[16/8] hero-rise overflow-hidden rounded-[2rem] border border-border-strong"
+          className="relative mt-12 aspect-[16/10] hero-rise overflow-hidden rounded-[2rem] border border-border-strong"
           style={{ ["--d" as string]: "0.38s" }}
         >
           <ParallaxZoom className="absolute inset-0">
             <Image
+              quality={85}
               src={p.image.src}
               alt={p.image.alt}
               fill
               priority
-              sizes="(min-width: 1280px) 80rem, 94vw"
-              className="object-cover"
+              sizes="(min-width: 1440px) 1360px, 94vw"
+              className="object-cover object-top"
             />
           </ParallaxZoom>
-          <span className="absolute top-4 right-4 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[0.7rem] tracking-wide text-white/80 uppercase backdrop-blur">
-            Sample project
-          </span>
         </div>
       </div>
     </section>

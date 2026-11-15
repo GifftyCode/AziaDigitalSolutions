@@ -13,7 +13,7 @@ export function PortfolioCta() {
               className="absolute -top-20 left-1/2 size-80 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--azia-orange)_25%,transparent),transparent)]"
             />
             <h2 className="relative font-display text-3xl font-bold tracking-tight md:text-4xl">
-              Want results like these?
+              Have a project in mind?
             </h2>
             <p className="relative mx-auto mt-4 max-w-lg text-fg-muted">
               Tell us about your project and we will show you how we would approach it.

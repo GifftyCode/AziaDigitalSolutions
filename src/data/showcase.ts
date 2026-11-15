@@ -1,32 +1,73 @@
-export type ShowcaseItem = { src: string; alt: string };
+export type ShowcaseItem = {
+  src: string;
+  alt: string;
+  /** Phone screens crop from the top; desktop screens from the top left. */ fit: "phone" | "desktop";
+};
 
-/**
- * Placeholder photography for the home page work strip (Unsplash, see README).
- * Replace with real project screenshots as soon as the client has launched work to show.
- */
+const p = (slug: string, file: string) => `/portfolio/${slug}/${file}.webp`;
+
+/** Real project screens for the home page work strip. */
 export const showcaseRows: ShowcaseItem[][] = [
   [
-    { src: "/placeholders/work-01.jpg", alt: "A website design on a large monitor in a dark studio" },
-    { src: "/placeholders/work-02.jpg", alt: "A laptop showing a furniture store website" },
-    { src: "/placeholders/work-03.jpg", alt: "An iMac on a desk showing a website in a bright room" },
-    { src: "/placeholders/work-04.jpg", alt: "A hand holding a phone with an app next to a laptop" },
     {
-      src: "/placeholders/work-05.jpg",
-      alt: "A laptop displaying a website with a designer working beside it",
+      src: p("urban-claris-housing-website", "home-mobile"),
+      alt: "Urban Claris Housing on a phone",
+      fit: "phone",
     },
-    { src: "/placeholders/work-06.jpg", alt: "A phone showing an illustrated app screen" },
+    { src: p("azia-lenders-cooperative-app", "app-home"), alt: "The Azia Lenders member app", fit: "phone" },
     {
-      src: "/placeholders/work-07.jpg",
-      alt: "A monitor showing a digital products landing page beside code",
+      src: p("anchorline-foundation-website", "home-mobile"),
+      alt: "Anchorline Foundation on a phone",
+      fit: "phone",
+    },
+    {
+      src: p("ivory-hall-school-platform", "portal-dashboard-mobile"),
+      alt: "The Ivory Hall school portal on a phone",
+      fit: "phone",
+    },
+    {
+      src: p("moba-alumni-community", "home-mobile"),
+      alt: "The MOBA alumni community on a phone",
+      fit: "phone",
+    },
+    {
+      src: p("nidians-business-platform", "overview-mobile"),
+      alt: "The Nidians business platform on a phone",
+      fit: "phone",
+    },
+    {
+      src: p("lisam-invoice-system", "dashboard-mobile"),
+      alt: "The Lisam invoicing dashboard on a phone",
+      fit: "phone",
     },
   ],
   [
-    { src: "/placeholders/work-08.jpg", alt: "A laptop on a clean desk showing a website" },
-    { src: "/placeholders/work-09.jpg", alt: "A laptop beside an iMac on a tidy desk" },
-    { src: "/placeholders/work-10.jpg", alt: "A laptop showing a teal architecture website" },
-    { src: "/placeholders/work-11.jpg", alt: "A tablet showing a website wireframe" },
-    { src: "/placeholders/work-12.jpg", alt: "A design system with colours and components on a monitor" },
-    { src: "/placeholders/work-13.jpg", alt: "A laptop screen showing colourful code" },
-    { src: "/placeholders/work-14.jpg", alt: "A phone and a smartwatch displaying app screens" },
+    {
+      src: p("anchorline-foundation-website", "home"),
+      alt: "The Anchorline Foundation website",
+      fit: "desktop",
+    },
+    {
+      src: p("ivory-hall-school-platform", "portal-dashboard"),
+      alt: "The Ivory Hall school portal dashboard",
+      fit: "desktop",
+    },
+    {
+      src: p("urban-claris-housing-website", "home"),
+      alt: "The Urban Claris Housing website",
+      fit: "desktop",
+    },
+    {
+      src: p("nidians-business-platform", "overview"),
+      alt: "The Nidians overview dashboard",
+      fit: "desktop",
+    },
+    { src: p("moba-alumni-community", "home"), alt: "The MOBA alumni community home page", fit: "desktop" },
+    {
+      src: p("azia-lenders-cooperative-app", "admin-dashboard"),
+      alt: "The Azia Lenders staff console",
+      fit: "desktop",
+    },
+    { src: p("lisam-invoice-system", "dashboard"), alt: "The Lisam invoicing dashboard", fit: "desktop" },
   ],
 ];

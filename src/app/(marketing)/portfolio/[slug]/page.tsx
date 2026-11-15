@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return {
     title: `${p.client} Case Study`,
-    description: trimDescription(`${p.summary} ${p.challenge}`),
+    description: trimDescription(`${p.summary} ${p.brief}`),
     alternates: { canonical: `/portfolio/${p.slug}` },
     openGraph: {
       images: [p.image.src],

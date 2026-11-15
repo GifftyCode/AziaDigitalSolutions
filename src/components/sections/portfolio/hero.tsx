@@ -21,7 +21,8 @@ export function PortfolioHero() {
           className="mx-auto mt-7 max-w-2xl hero-rise text-lg leading-relaxed text-fg-muted"
           style={{ ["--d" as string]: "0.18s" }}
         >
-          A look at the kind of websites, apps and systems we build, and the results they bring.
+          Websites, apps and platforms we have built for schools, foundations, communities and businesses
+          across Nigeria.
         </p>
       </div>
     </section>

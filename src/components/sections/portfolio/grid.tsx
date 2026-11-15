@@ -30,7 +30,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
   );
 }
 
-function Card({ p, big }: { p: Project; big: boolean }) {
+function Card({ p, big, first }: { p: Project; big: boolean; first: boolean }) {
   return (
     <Tilt max={3} className="h-full rounded-3xl">
       <Link
@@ -39,11 +39,17 @@ function Card({ p, big }: { p: Project; big: boolean }) {
       >
         <div className={cn("relative overflow-hidden", big ? "aspect-[16/10]" : "aspect-[4/3]")}>
           <Image
+            quality={85}
+            priority={first}
             src={p.image.src}
             alt={p.image.alt}
             fill
-            sizes={big ? "(min-width: 1024px) 50rem, 92vw" : "(min-width: 1024px) 26rem, 92vw"}
-            className="object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
+            sizes={
+              big
+                ? "(min-width: 1440px) 1360px, 94vw"
+                : "(min-width: 1440px) 700px, (min-width: 1024px) 48vw, (min-width: 768px) 46vw, 94vw"
+            }
+            className="object-cover object-top transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105"
           />
           <div
             aria-hidden
@@ -51,9 +57,6 @@ function Card({ p, big }: { p: Project; big: boolean }) {
           />
           <span className="absolute top-4 left-4 rounded-full bg-black/60 px-3 py-1 text-xs font-medium backdrop-blur">
             {p.industry}
-          </span>
-          <span className="absolute top-4 right-4 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[0.7rem] tracking-wide text-white/80 uppercase backdrop-blur">
-            Sample project
           </span>
         </div>
         <div className="flex items-start justify-between gap-4 p-6">
@@ -134,7 +137,7 @@ export function ProjectGrid() {
                   transition={{ duration: 0.5, ease: easeOutExpo }}
                   className={cn(big ? "md:col-span-2 lg:col-span-6" : "lg:col-span-3")}
                 >
-                  <Card p={p} big={big} />
+                  <Card p={p} big={big} first={i === 0} />
                 </motion.li>
               );
             })}
